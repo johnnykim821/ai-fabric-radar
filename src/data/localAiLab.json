@@ -1,0 +1,189 @@
+{
+  "hardware": {
+    "machine": "MacBook Pro 14\" / 16\"",
+    "chip": "Apple M4 Pro",
+    "unifiedMemoryGb": 24,
+    "safeGpuBudgetGb": 18,
+    "osOverheadGb": 6,
+    "backend": "Ollama (Metal GPU Acceleration)"
+  },
+  "models": [
+    {
+      "id": "qwen3.5-9b",
+      "name": "qwen3.5:9b",
+      "sizeGb": 6.6,
+      "quant": "Q4_K_M",
+      "role": "全天候主力引擎 / 每日情报速读与 Agent 调度",
+      "speedTokSec": "36~45 tok/s",
+      "bestFor": ["中英技术新闻提炼", "OpenClaw 本地指令路由", "Obsidian 笔记问答"],
+      "usedBy": ["OpenClaw", "Obsidian RAG", "AI Fabric Radar 日更脚本"],
+      "category": "general"
+    },
+    {
+      "id": "qwen2.5-14b",
+      "name": "qwen2.5:14b",
+      "sizeGb": 9.0,
+      "quant": "Q4_K_M",
+      "role": "深度中文写作与技术架构润色主力",
+      "speedTokSec": "22~28 tok/s",
+      "bestFor": ["TAC 排障笔记结构化改写", "中英对照深度精翻", "长上下文总结"],
+      "usedBy": ["AI Fabric Radar 深度精炼", "AnythingLLM 专题库"],
+      "category": "general"
+    },
+    {
+      "id": "deepseek-r1-14b",
+      "name": "deepseek-r1:14b",
+      "sizeGb": 9.0,
+      "quant": "Q4_K_M",
+      "role": "复杂逻辑链（CoT）推理与排障假设推演",
+      "speedTokSec": "20~25 tok/s",
+      "bestFor": ["ACI 多跳丢包根因推演", "RoCEv2 阈值公式推导", "方案利弊对比"],
+      "usedBy": ["AnythingLLM 推理模式", "架构评审辅助"],
+      "category": "reasoning"
+    },
+    {
+      "id": "qwen2.5-coder-14b",
+      "name": "qwen2.5-coder:14b",
+      "sizeGb": 9.0,
+      "quant": "Q4_K_M",
+      "role": "代码专项 / Python 自动化与 NX-OS/ACI 脚本生成",
+      "speedTokSec": "22~27 tok/s",
+      "bestFor": ["Python RSS/Obsidian 自动化脚本", "ACI REST API / Ansible 编写", "前端小工具原型"],
+      "usedBy": ["本地开发流", "自动化脚本维护"],
+      "category": "coding"
+    },
+    {
+      "id": "mistral-nemo",
+      "name": "mistral-nemo:latest",
+      "sizeGb": 7.1,
+      "quant": "Q4_0",
+      "role": "英文原版技术白皮书与 RFC 快速解析",
+      "speedTokSec": "30~36 tok/s",
+      "bestFor": ["纯英文 Cisco/UEC 文档精读", "结构化 JSON 抽取", "多语种对照"],
+      "usedBy": ["AnythingLLM 英文文档库"],
+      "category": "general"
+    },
+    {
+      "id": "gemma2-9b",
+      "name": "gemma2:9b",
+      "sizeGb": 5.4,
+      "quant": "Q4_0",
+      "role": "轻量高速文本校对与摘要对比",
+      "speedTokSec": "42~50 tok/s",
+      "bestFor": ["快速英文润色", "轻量多模型交叉校验", "低显存常驻备用"],
+      "usedBy": ["日常快问快答"],
+      "category": "general"
+    },
+    {
+      "id": "bge-m3",
+      "name": "bge-m3 (Embedding)",
+      "sizeGb": 1.2,
+      "quant": "FP16 / GGUF",
+      "role": "中英双语语义向量底座（Obsidian RAG 检索核心）",
+      "speedTokSec": "极速毫秒级向量化",
+      "bestFor": ["中英混合技术术语检索", "长笔记切片召回", "ACI Fault 编号精准匹配"],
+      "usedBy": ["Obsidian RAG", "AnythingLLM 向量检索"],
+      "category": "embedding"
+    }
+  ],
+  "stack": [
+    {
+      "id": "ollama",
+      "name": "Ollama 推理底座",
+      "role": "统一本地模型运行与 API 网关",
+      "modelBinding": "按需动态加载 9B / 14B 池 (Metal 加速)",
+      "channel": "localhost:11434 REST API",
+      "description": "在 24GB 统一内存的 M4 Pro 上实现“零 API 费用 + 完全数据隐私”，配合 `OLLAMA_KEEP_ALIVE` 控制显存回收，避免多工具并发时触发 macOS Swap 抖动。",
+      "status": "核心算力底座"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw 本地 Agent",
+      "role": "远程执行本机文件操作与自动化触发",
+      "modelBinding": "qwen3.5:9b (6.6 GB)",
+      "channel": "Telegram Bot 远程指令 ↔ 本机文件系统",
+      "description": "打通手机端 Telegram 与吉隆坡家中 MacBook 的最后一公里：在外面随时发一条消息即可调取本地文档、触发网站日更脚本、或把随手拍的素材整理推送到 GitHub。",
+      "status": "已联动 Telegram"
+    },
+    {
+      "id": "anythingllm",
+      "name": "AnythingLLM (MiYO)",
+      "role": "多 Workspace 隔离知识库 RAG 引擎",
+      "modelBinding": "按 Workspace 独立选模 (14B / 9B)",
+      "channel": "桌面端 + Telegram 移动端随身问答",
+      "description": "按工作领域划分独立知识库（Cisco ACI 案例库、AI DC 白皮书库、个人生活库），外出打球或通勤时直接通过 Telegram 问自己的私有知识库。",
+      "status": "多库 RAG 运行中"
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian 知识沉淀库",
+      "role": "个人第二大脑 + 本地 RAG 问答源头",
+      "modelBinding": "qwen3.5:9b + bge-m3 Embedding",
+      "channel": "Markdown 笔记 → 脱敏同步至本网站",
+      "description": "所有日常 TAC 排障心得、AI DC 学习拆解、本地折腾记录统一在 Obsidian 沉淀；打上 `publish: true` 标签后通过脱敏脚本自动同步到 AI Fabric Radar。",
+      "status": "内容源头"
+    }
+  ],
+  "logs": [
+    {
+      "id": "lab-ep01",
+      "episode": "EP.01",
+      "date": "2026-11-29",
+      "readMinutes": 5,
+      "title": "24GB 统一内存的极限艺术：M4 Pro 上 9B 与 14B 模型的黄金配比指南",
+      "summary": "在 MacBook Pro M4 Pro (24GB) 上，macOS 默认允许 GPU 最多占用约 16~18GB 显存。实测证明：9B (6.6GB) + bge-m3 (1.2GB) 是最丝滑的全天候常驻组合；跑 14B (9GB) 深度推理时关闭冗余并发，可彻底告别内存压力飙黄与掉速。",
+      "tags": ["M4 Pro 24GB", "Ollama 调优", "显存预算", "qwen3.5:9b"],
+      "highlights": [
+        "黄金常驻态：qwen3.5:9b (6.6GB) + bge-m3 (1.2GB) = 7.8GB，给浏览器、IDE 和系统留足 16GB 余量",
+        "深度写作态：切到 qwen2.5:14b (9.0GB) 或 deepseek-r1:14b (9.0GB)，配合 8K/16K Context 依然稳在 13GB 以内",
+        "核心坑点：切忌把 Ollama 并发数（OLLAMA_MAX_LOADED_MODELS）开太高导致同时驻留两个 14B 模型（18GB+），会瞬间触发 SSD Swap"
+      ],
+      "snippetTitle": "推荐的 M4 Pro 24GB Ollama 环境变量调优",
+      "snippet": "# 防止同时加载多个大模型撑爆 24GB 统一内存\nlaunchctl setenv OLLAMA_MAX_LOADED_MODELS 2\nlaunchctl setenv OLLAMA_NUM_PARALLEL 1\nlaunchctl setenv OLLAMA_FLASH_ATTENTION 1\nlaunchctl setenv OLLAMA_KV_CACHE_TYPE q8_0\nlaunchctl setenv OLLAMA_KEEP_ALIVE 10m"
+    },
+    {
+      "id": "lab-ep02",
+      "episode": "EP.02",
+      "date": "2026-11-25",
+      "readMinutes": 5,
+      "title": "零 API 费用的每日 AI DC 情报流水线：RSS 抓取 → Ollama qwen3.5:9b 提炼 → GitHub Pages 自动上线",
+      "summary": "拆解本网站背后真正跑着的自动化链路：每天早上 07:30 由 macOS launchd（或 Telegram 发给 OpenClaw 的一句话）触发 Python 脚本，抓取 Cisco/NVIDIA/UEC/STH 的 RSS，调用本机 Ollama 输出严格 JSON 格式的中英对照 3 分钟架构速读，自动 commit & push 触发免费发布。",
+      "tags": ["自动日更", "Ollama JSON", "launchd", "GitHub Actions"],
+      "highlights": [
+        "双保险架构：本地 Mac + Ollama 产出高含金量深度中英速读；GitHub Actions 兜底保证电脑合盖出差时依然不断更",
+        "结构化输出技巧：向 Ollama 传入 `format: json` 约束字段，彻底避免大模型输出废话破坏前端数据",
+        "成本核算：服务器 0 元 + 域名 0 元 + LLM Token 0 元，每年唯一成本只有一杯咖啡的电费"
+      ],
+      "snippetTitle": "一条命令触发本机 Ollama 日更（或交给 OpenClaw 远程跑）",
+      "snippet": "# 使用本地 qwen3.5:9b 拉取最新 AI DC 源并生成双语架构点评\npython3 scripts/fetch_daily_intel.py --model qwen3.5:9b --max-items 8\n\n# 同步 Obsidian 脱敏笔记并自动推送上线\npython3 scripts/sync_obsidian.py --vault \"$HOME/Obsidian/NetworkVault\"\ngit add src/data/ && git commit -m \"chore: daily AI DC intel update\" && git push"
+    },
+    {
+      "id": "lab-ep03",
+      "episode": "EP.03",
+      "date": "2026-11-20",
+      "readMinutes": 4,
+      "title": "把 TAC 经验装进 Telegram：OpenClaw + AnythingLLM (MiYO) 打造随身私有知识库",
+      "summary": "当我们在外面喝咖啡、在球场休息厅、或者不在电脑前却想查某条历史 ACI Fault 笔记时，通过 Telegram 联动家里的 MacBook Pro：轻量文件调取和脚本执行走 OpenClaw (`qwen3.5:9b`)，长文档深度知识库检索走 AnythingLLM (`MiYO`)，既安全又不把工作脱敏文档上传公有云。",
+      "tags": ["OpenClaw", "AnythingLLM", "Telegram Bot", "私有 RAG"],
+      "highlights": [
+        "分工明确：OpenClaw 负责“动手”（查文件、跑脚本、推笔记），AnythingLLM 负责“动脑”（多 Workspace 知识库 RAG 问答）",
+        "数据主权：所有历史排障案例、个人配置模板 100% 留在本地硬盘，零敏感数据泄露风险",
+        "中年技术人的效率杠杆：用 20 年经验喂出来的私有 RAG，回答精准度远超通用公网大模型"
+      ]
+    },
+    {
+      "id": "lab-ep04",
+      "episode": "EP.04",
+      "date": "2026-11-15",
+      "readMinutes": 4,
+      "title": "Obsidian 笔记自动脱敏发布工作流：既能公开沉淀个人品牌，又严守公司与客户红线",
+      "summary": "作为 Cisco TAC 技术骨干，写技术博客最大的顾虑是客户信息脱敏。我在 Obsidian 笔记同步脚本里加了强制正则脱敏网关：凡带有公网/私网真实 IP、设备序列号、SR Case 号、客户名称的文本，在进入网站仓库前自动替换为 RFC 5737 文档网段与占位符。",
+      "tags": ["Obsidian", "数据脱敏", "合规红线", "Python 工具"],
+      "highlights": [
+        "白名单机制：仅处理 Frontmatter 明确标记 `publish: true` 的 Markdown 文件，其余私密笔记绝不碰触",
+        "自动脱敏规则：自动替换 SR Case ID（如 69xxxxxxx → SR-REDACTED）、序列号（SAL/FDO → SN-REDACTED）与敏感域名",
+        "一键双用：同一份 Markdown 既是 Obsidian 本地 RAG 语料，又能优雅渲染成个人技术站的精品长文"
+      ]
+    }
+  ]
+}

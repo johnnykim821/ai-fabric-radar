@@ -1,0 +1,157 @@
+[
+  {
+    "id": "note-hpe-to-ai-observability",
+    "date": "2026-11-29",
+    "category": "AI 网络可观测性 (HPE 视角)",
+    "sourceBadge": "Obsidian 脱敏精选 · 原创视角",
+    "readMinutes": 6,
+    "difficulty": "架构",
+    "title": "从 HPE SiteScope / BSM 到 AI 智算集群：为什么传统 SNMP 监控在 RoCEv2 时代彻底失明？",
+    "subtitle": "结合 10 年 Cisco DC TAC 与早期 HPE L3 监控 Escalation 经验，重构 GPU 集群网络可观测性体系",
+    "tldr": "传统企业网看重 5 分钟 SNMP 均值与接口 Up/Down；但在 400G/800G AI 集群里，一次持续 800 微秒的 Incast 微突发就足以把千卡训练任务拖慢 30%。从 HPE BSM 的“业务影响映射”思维出发，AI 网络监控必须完成从轮询到亚秒级 Telemetry、从设备指标到 JCT（任务完成时间）关联的跃迁。",
+    "tags": ["AI 可观测性", "HPE BSM 思维迁移", "gNMI Telemetry", "PFC Storm", "Microburst"],
+    "sections": [
+      {
+        "heading": "1. 监控老兵的既视感：为什么“指标全绿，但训练极慢”？",
+        "body": "当年在 HPE 做 BSM / SiteScope L3 Escalation 时，最常遇到一种尴尬工单：基础设施团队看所有服务器 CPU、内存、网卡利用率全是绿灯，但业务部门投诉交易响应慢了 10 倍。到了今天的 AI Data Center，历史正在以更极端的方式重演——客户盯着传统网管里的 5 分钟平均带宽图，看到 400G 端口均值才跑 35%，接口 0 CRC、0 Input Errors，但 PyTorch 分布式训练的 MFU（模型算力利用率）暴跌 25%。原因很简单：AI 集合通信（AllReduce / All-to-All）是高度同步的脉冲式流量，微秒级的队列拥塞在分钟级 SNMP 轮询里被完全平均掉了。"
+      },
+      {
+        "heading": "2. 从 BSM “服务拓扑”到 AI DC 的四层黄金观测指标",
+        "body": "在 HPE BSM 里我们讲究把底层基础设施告警聚合到上层 Business Service（业务影响模型）。迁移到 AI Fabric，顶层“业务 KPI”就是 GPU 集群的 Job Completion Time (JCT) 和 NCCL BusBW，向下必须穿透采集四类亚秒级信号：",
+        "callout": "黄金公式：看懂 AI 网络健康度 = [队列微突发深度 Queue Depth] + [ECN CE 标记比例] + [PFC Rx/Tx Pause 增量 & Watchdog 触发] + [光模块 FEC Pre-FEC BER 趋势]。任何单点异常都会沿同步通信放大到整组 GPU。"
+      },
+      {
+        "heading": "3. Cisco Nexus Dashboard / NX-OS Telemetry 落地抓手",
+        "body": "不要再靠 `show interface` 人肉盯屏，利用 Nexus Cloud Scale ASIC 的硬件级流表（Flow Telemetry / SSX）与 gNMI 订阅，把微突发、PFC 暂停帧和 ECN 标记直接推送到时序库（Prometheus / ClickHouse），并与 Slurm/Kubernetes 的训练 Job ID 做时间轴对齐：",
+        "code": "# Cisco NX-OS 开启关键 AI Fabric Telemetry 传感器路径示例\nfeature telemetry\ntelemetry\n  destination-group AI-OBS-COLLECTOR\n    ip address 10.200.10.50 port 57500 protocol gRPC encoding GPB\n  sensor-group ROCE-CONGESTION\n    data-source DME\n    path sys/qos/class/pfc-stats depth unbounded\n    path sys/qos/class/wred-ecn-stats depth unbounded\n    path sys/intf/phys/dbgIfIn depth unbounded\n  subscription AI-FABRIC-1S\n    dst-grp AI-OBS-COLLECTOR\n    snsr-grp ROCE-CONGESTION sample-interval 1000",
+        "codeLang": "nxos"
+      }
+    ]
+  },
+  {
+    "id": "note-dc-to-aidc-evolution",
+    "date": "2026-11-26",
+    "category": "传统 DC → AI DC 演进",
+    "sourceBadge": "双 CCIE 架构复盘",
+    "readMinutes": 5,
+    "difficulty": "架构",
+    "title": "传统 DC (ACI / EVPN) 与 AI Fabric 架构的 7 个底层认知反转",
+    "subtitle": "为什么传统网络老兵学 AI DC 时，最难的不是新命令，而是打破 10 年积累的肌肉记忆？",
+    "tldr": "传统企业数据中心面向的是成千上万条短连接“老鼠流（Mice Flows）”，设计核心是租户隔离、高可用冗余与多业务灵活编排；AI 训练后端网络面向的是极少量、高度同步、瞬间打满 400G/800G 端口的“大象流（Elephant Flows）”。理解这 7 个维度的反转，就能瞬间打通 AI Fabric 任督二脉。",
+    "tags": ["Cisco ACI", "AI Fabric", "Rail-Optimized", "ECMP 极化", "RoCEv2 vs TCP"],
+    "sections": [
+      {
+        "heading": "1. 流量画像：数百万条 TCP 小流 vs 几十条 400G RDMA 同步巨流",
+        "body": "在传统 ACI 集群里，一台 Leaf 下挂几十台 ESXi 宿主机，跑着成千上万条 Web/DB/RPC 会话，统计复用效应极好，五元组哈希（ECMP）天然可以把上行链路分摊得很均匀。但在 AI 集群中，8 卡服务器跑 AllReduce 时，同一时刻每张 400G 网卡往往只维护极少数的 QP（Queue Pair）流，且所有节点在同一个毫秒同时发包、同时停顿。传统五元组哈希大概率把两条 400G 大象流哈希到同一条 400G Spine 上行口，瞬间造成 2:1 拥塞——这就是臭名昭著的 ECMP 哈希极化（Hash Polarization）。"
+      },
+      {
+        "heading": "2. 接入形态：双活 vPC 冗余 vs Rail-Optimized 单轨直连",
+        "body": "传统 Cisco DC 工程师的本能是“双上行 + vPC / MLAG 防止单台 Leaf 挂掉”。但在 AI Backend Fabric 里，8 卡 GPU 服务器的 8 张计算网卡分别直连 8 台不同的 Rail Leaf（不建 vPC）。因为同轨跨节点流量在单台 Rail Leaf 内即可 1 跳完成转发，且每台服务器内部已有高速 NVLink/NVSwitch 互联，软件栈（NCCL / PyTorch）通过 Checkpoint 机制处理硬件故障，不再需要网络层用复杂的 MLAG 状态同步来拖累收敛。"
+      },
+      {
+        "heading": "3. 丢包哲学的颠覆：TCP 靠丢包控速，RDMA 怕丢包如命",
+        "body": "传统 TCP 协议把“偶发尾丢包”当成拥塞信号，重传几个数据包对网页打开几乎无感。而传统 RoCEv2 使用 Go-Back-N 重传机制（直到引入选择性重传或 UEC 才改善），哪怕万分之一的丢包也会引发吞吐断崖式暴跌。因此 AI 以太网必须把 ECN 早期标记、PFC 暂停帧、自适应路由（DLB/Adaptive Routing）乃至新一代 UEC 包喷洒当作基础设施的头等大事。",
+        "callout": "TAC 老兵转型心得：不要丢掉你懂 VXLAN、BGP EVPN、ASIC 转发流水线和 QoS 队列调度的老本行——AI Fabric 只是把这些底层功底放到了 400G/800G 放大镜下，越懂硬件转发原理的人，切入 AI DC 越有降维打击优势！"
+      }
+    ]
+  },
+  {
+    "id": "note-aci-elam-drop-playbook",
+    "date": "2026-11-22",
+    "category": "ACI / Nexus 排障实战",
+    "sourceBadge": "TAC Tech Lead 脱敏笔记",
+    "readMinutes": 7,
+    "difficulty": "专家",
+    "title": "Cisco ACI 疑难丢包排障黄金路径：从 Contract/Endpoint 核查到 Cloud Scale ASIC ELAM 实锤",
+    "subtitle": "10 年 ACI TAC 现场提炼的 4 步定界法，拒绝盲猜，3 分钟锁定硬件丢包原因",
+    "tldr": "面对 ACI 业务间歇性不通或单向丢包，新手往往在 APIC GUI 里翻半小时 Fault；老兵的标准动作是：先核对 Endpoint 学习路径与 VRF/pcTag 映射，再用 `ftriage` 确认路径，最后直接在 Ingress/Egress Leaf 祭出 Cloud Scale ASIC `ELAM`（Embedded Logic Analyzer Module）抓硬件转发向量，一锤定音看出是 `SECURITY_GROUP_DENY`、`REDIRECT` 还是底层 L2/L3 查表异常。",
+    "tags": ["Cisco ACI", "ELAM", "TAC 排障", "Cloud Scale ASIC", "Contract Drop"],
+    "sections": [
+      {
+        "heading": "Step 1: 别急着抓包，先确认 Endpoint 表项与 COOP 一致性",
+        "body": "ACI 中超过 40% 的“莫名丢包”源于 Endpoint Bounce、Stale Endpoint 或静默主机（Silent Host）未正确学到 IP-to-MAC 绑定。务必在源/目的 Leaf 同时核对 `show endpoint ip <IP>`，并检查 `vsh_lc` 里的 EPM 与 HAL 硬件表项是否一致。"
+      },
+      {
+        "heading": "Step 2: 验证 pcTag 与 Zoning-Rule（Contract 是否真正下发到硬件）",
+        "body": "GUI 里配置了 Contract 不代表 Leaf 硬件 TCAM 里一定生效（例如 vzAny 冲突、Scope 选错、或者 TCAM 利用率超限触发 Fault F1385）。直接上 Leaf 执行 `show zoning-rule scope <vrf-vnid>` 检查源目的 `sClass` / `dClass` 对应的 `Permit` 或 `Deny` 规则及命中计数。"
+      },
+      {
+        "heading": "Step 3: 终极杀手锏 — Cloud Scale Leaf (EX/FX/GX) ELAM 硬件抓包",
+        "body": "如果表项看似都对但流量就是不通，直接在 Ingress Leaf 上用 ELAM 捕获单包进入 ASIC 流水线后的完整判决结果（查 `drop_vector` 和 `rslt` 字段）：",
+        "code": "# 登录 Ingress Leaf，进入 vsh_lc 针对特定源目的 IP 配置 ELAM (Cloud Scale EX/FX/GX)\nvsh_lc\ndebug platform internal tah elam asic 0\ntrigger init in-select 6 out-select 0\nset outer ipv4 src_ip 10.10.1.10 dst_ip 10.20.2.20\nstart\nstatus\n# 触发后查看判决与硬件 Drop 向量\nreport detail | grep -iE \"drop|rslt|sclass|dclass|rw_bd|permit\"",
+        "codeLang": "bash",
+        "callout": "TAC 避坑提示：如果源目流量走的是 VXLAN 封装（例如从 Spine 进 Egress Leaf），记得用 `in-select 7` 并在 `set inner ipv4 ...` 里匹配内层 IP，否则 ELAM 永远不会触发！"
+      }
+    ]
+  },
+  {
+    "id": "note-nexus-roce-pfc-debug",
+    "date": "2026-11-18",
+    "category": "ACI / Nexus 排障实战",
+    "sourceBadge": "Nexus 9000 AI Lab 笔记",
+    "readMinutes": 5,
+    "difficulty": "专家",
+    "title": "Nexus 9000 (Cloud Scale GX2) RoCEv2 无损队列排障清查清单",
+    "subtitle": "排查 PFC Pause 暴涨、ECN 不标记、RDMA 吞吐腰斩的 5 条核心 CLI",
+    "tldr": "在 Nexus 9300-GX2 / 9364D 等平台上跑 400G RoCEv2 时，最常见的三大坑是：DSCP-to-CoS 信任边界未对齐、ECN 队列未绑定到正确 qos-group、以及光模块 FEC 纠错前误码率（Pre-FEC BER）升高导致隐性重传。以下 5 条命令是上机第一分钟的必跑体检。",
+    "tags": ["Nexus 9000", "NX-OS", "RoCEv2", "PFC Watchdog", "QoS Queueing"],
+    "sections": [
+      {
+        "heading": "1. 快速核对 PFC 暂停帧与 Watchdog 触发记录",
+        "body": "先确认无损优先级队列（通常为 CoS 3 / DSCP 26）是否开启了 PFC，以及是否存在某一个异常端口持续发送 XOFF 导致整台 Leaf 被反压：",
+        "code": "# 查看每端口 PFC Tx/Rx Pause 帧与 Watchdog 状态\nshow interface priority-flow-control\nshow queuing pfc-queue interface ethernet 1/1-32 detail\n\n# 核查 WRED ECN 标记数据包计数（正常负载下 ECN Marked 应早于 PFC 出现）\nshow queuing interface ethernet 1/1 | include \"ECN|Drop|Pause|qos-group\"\n\n# 检查 400G 光模块健康度与 Pre-FEC BER（隐性丢包元凶）\nshow interface ethernet 1/1 transceiver details\nshow hardware internal tah interface ethernet 1/1 fec-counters",
+        "codeLang": "nxos"
+      },
+      {
+        "heading": "2. 从计数形态一眼定性故障根因",
+        "body": "看到 `ECN Marked = 0` 但 `PFC Rx Pause` 狂涨：说明 ECN 门限（Kmin）配得比 PFC XOFF 还高，或者主机网卡侧没有正确打上 DSCP 26 + ECN ECT(0/1) 标志位（用 tcpdump/ethtool 核对主机侧 IP Header 的 TOS 字节后两位是否为 `01` 或 `10`）。看到 `PFC Watchdog Shutdown` 频发：立刻锁定该端口对端网卡驱动/固件是否卡死（Deadlock / Pause Storm）。"
+      }
+    ]
+  },
+  {
+    "id": "note-aci-fault-top5",
+    "date": "2026-11-14",
+    "category": "ACI / Nexus 排障实战",
+    "sourceBadge": "Obsidian 脱敏精选",
+    "readMinutes": 4,
+    "difficulty": "进阶",
+    "title": "Cisco ACI 生产环境高频致命 Fault Top 5 速查与应急止血手册",
+    "subtitle": "APIC 集群脑裂、TCAM 耗尽、VTEP 不可达与物理口 CRC 抖动的 TAC 标准处置流程",
+    "tldr": "面向一线运维与二线团队整理的 ACI 核心 Fault 速查：不罗列晦涩官方文档，只讲“触发瞬间对生产业务有什么实际冲击”以及“先保业务再查根因”的实操动作。",
+    "tags": ["ACI Fault", "APIC Cluster", "F0467", "F1385", "F0321"],
+    "sections": [
+      {
+        "heading": "高频 Fault 速查矩阵",
+        "body": "• **F0467 (Deployment Failed / Invalid Path/VLAN Pool)**：最常见于误删 Domain 关联或 VLAN Pool 重叠。通常不会立刻中断已有流，但会导致新策略无法下发。优先查 `faultInst` 的 `changeSet`。\n• **F1385 (Policy CAM / TCAM Utilization Critical)**：Leaf 硬件 Contract TCAM 逼近 90%+，新增 Contract 将直接静默丢包！应急方案是开启 Contract Compression、清理未使用的 vzAny 全通叠加规则。\n• **F0321 / F1262 (APIC Cluster Divergence / Data Layer Partially Diverged)**：APIC 节点间分片未收敛，**切记严禁同时重启两台 APIC！** 先用 `acidiag avread` 和 `acidiag rvread` 确认哪台节点处于 Minority/Diverged，再单节点修复。\n• **F1543 (MCP Loop Detected)**：二层环路触发 MCP 阻塞端口，切忌盲目关闭 MCP，先查下游接入交换机 STP 与 VLAN 放行边界。",
+        "code": "# APIC 集群健康与关键 Critical Fault 一键巡检\nacidiag avread\nmoquery -c faultInst -f 'fault.Inst.severity==\"critical\"' | grep -E \"code|dn|descr|occur\"" ,
+        "codeLang": "bash"
+      }
+    ]
+  },
+  {
+    "id": "note-veteran-roadmap",
+    "date": "2026-11-10",
+    "category": "转型与架构方法论",
+    "sourceBadge": "个人实战路线图",
+    "readMinutes": 4,
+    "difficulty": "进阶",
+    "title": "40+ 传统数据中心老兵转型 AI DC 的 90 天实战路线图（自用复盘）",
+    "subtitle": "拒绝焦虑与碎片化追热点：用“底层协议 + 拓扑算力 + 可观测性 + 本地 AI 动手”四维切入",
+    "tldr": "干了 20 年 IT Support 与 10 年 Cisco DC，转型 AI DC 最大的误区是从零去卷算法数学。我们的不可替代性在 Infrastructure 层：用 30 天打透 RoCEv2/UEC 与无损队列，30 天吃透 Rail-Optimized 胖树与 800G 光模块架构，30 天把 Telemetry 可观测性与本地 LLM 运维工具链真正跑起来。",
+    "tags": ["职业转型", "AI DC 路线图", "CCIE 进阶", "个人技术品牌"],
+    "sections": [
+      {
+        "heading": "第一阶段（Day 1-30）：把传统 QoS 功底升级为无损以太网与 UEC 认知",
+        "body": "重点啃透 RDMA 原理、RoCEv2 报文封装、PFC/ECN/DCQCN 协同逻辑，以及为什么 UEC 1.0 要推 Packet Spraying 和 NSCC/RCCC。每天利用本地 Ollama 自动拉取 Cisco/NVIDIA/UEC 资讯做 3 分钟中英速读，把术语彻底内化。"
+      },
+      {
+        "heading": "第二阶段（Day 31-60）：从单机排障走向千卡/万卡集群拓扑与光互连设计",
+        "body": "掌握 Scale-Up（NVLink/UALink）与 Scale-Out（Ethernet/InfiniBand）的边界，能随手算出 256/1024/4096 卡集群的 Leaf/Spine 交换机与 400G/800G/1.6T 光模块配比，理解 Cisco Silicon One、Nexus HyperFabric 与 NVIDIA Spectrum-X 的差异化定位。"
+      },
+      {
+        "heading": "第三阶段（Day 61-90）：输出差异化名片 — AI 网络可观测性 + 本地 AI 运维自动化",
+        "body": "把过往 HPE 监控经验与 Cisco TAC 排障体系融合，输出高质量的“AI 集群可观测性”与“本地 Ollama/OpenClaw 自动化运维”实战笔记。能把复杂架构讲清楚、还能把小工具做出来，这就是最硬核的个人技术名片。"
+      }
+    ]
+  }
+]
