@@ -1,148 +1,200 @@
 {
-  "updatedAt": "2026-11-30 08:30 MYT",
-  "pipeline": "Local Ollama (M4 Pro 24GB) + GitHub Actions Fallback",
-  "model": "qwen3.5:9b / qwen2.5:14b",
-  "totalSources": 6,
+  "updatedAt": "2026-12-02 00:00 MYT",
+  "pipeline": "GitHub Actions Cloud Auto-Sync",
+  "model": "Cloud RSS Parser (Ollama Fallback)",
+  "totalSources": 5,
   "items": [
     {
-      "id": "intel-20261130-01",
-      "date": "2026-11-30",
+      "id": "intel-20261202-01",
+      "date": "2026-12-02",
       "source": "Cisco Blog",
       "category": "Spectrum-X vs Nexus",
-      "priority": "P0",
-      "readMinutes": 3,
-      "titleZh": "思科 AI 数据中心双轨战略成型：Silicon One 与 NVIDIA Spectrum-X 交换机并轨 Nexus One",
-      "titleEn": "Cisco Dual-Path AI Fabric: Silicon One G300/P200 & NVIDIA Spectrum-X N9100 Converge Under Nexus One",
-      "summaryZh": "思科正式确立企业级与智算工厂的“双轨 AI Fabric”路线：一方面以自研 Silicon One（G300 Scale-Out 与 P200 Scale-Across）支撑 Nexus 9000 与智能集合通信；另一方面推出基于 NVIDIA Spectrum 芯片（含 Spectrum-4 及 102.4T Spectrum-6 N9164F-NS6）的 Cisco N9100 系列，并通过插件授权将 Spectrum-X 自适应路由与 Nexus 9300、NVIDIA SuperNIC 深度融合，大幅缩短 AI 训练任务完成时间（JCT）。",
-      "summaryEn": "Cisco formalized a dual-path AI data center fabric strategy uniting Cisco Silicon One (G300 scale-out and P200 scale-across) with NVIDIA Spectrum-X compliant N9100 switches (spanning Spectrum-4 and 102.4T Spectrum-6 N9164F-NS6). Add-on software integration brings congestion-aware per-packet load balancing to Nexus and SuperNIC deployments to minimize AI Job Completion Time (JCT).",
-      "architectTake": "对我们做惯传统 Cisco ACI / NX-OS 的老兵来说，这是极其关键的信号：思科不再与 NVIDIA 硬碰硬争抢单一封闭阵营，而是把 Nexus 运维体系（Nexus Dashboard / HyperFabric）做成兼容 Silicon One 与 Spectrum-X 的“统一控制面”。老思科工程师转型 AI DC，吃透 NX-OS + RoCEv2 + Adaptive Routing 的迁移红利正在最大化。",
-      "keyTakeaways": [
-        "双芯片路线：Silicon One (G300/P200) 兼顾 Scale-Out 与跨 DC Scale-Across；N9100 原生承载 Spectrum-X",
-        "统一运维：Nexus HyperFabric / Nexus One 将 GPU 集群 Fabric 交付周期从数周压缩至模板化部署",
-        "核心指标：衡量 AI 网络不再只看吞吐率，而是直接对齐 GPU 集群的 JCT（Job Completion Time）"
-      ],
-      "tags": ["Cisco Silicon One", "N9100", "Spectrum-X", "Nexus HyperFabric", "JCT"],
-      "url": "https://blogs.cisco.com/datacenter"
-    },
-    {
-      "id": "intel-20261130-02",
-      "date": "2026-11-30",
-      "source": "UEC / Ethernet",
-      "category": "UEC & 协议演进",
-      "priority": "P0",
-      "readMinutes": 3,
-      "titleZh": "Ultra Ethernet (UEC 1.0/1.1) 落地加速：包喷洒与无序交付如何终结传统 RoCEv2 的 PFC 痛点",
-      "titleEn": "UEC 1.0/1.1 Specification in Production: Packet Spraying & Out-of-Order Delivery Move Beyond Fragile PFC",
-      "summaryZh": "随着 UEC 1.0 规范发布并向 1.1 演进，Ultra Ethernet Transport (UET) 正成为大规模 AI 集群摆脱传统 RoCEv2 脆性的核心答案。UET 支持全路径细粒度包喷洒（Packet Spraying）与接收端无序重组，并引入 NSCC（发送端拥塞控制）与 RCCC（接收端信用流控），在不重度依赖易引发死锁的 PFC 前提下消除 Incast 拥塞与 ECMP 哈希极化。",
-      "summaryEn": "Built on the UEC 1.0/1.1 specification, Ultra Ethernet Transport (UET) tackles RoCEv2 scaling fragility via fine-grained multi-path packet spraying, NIC-side out-of-order reassembly, and modern NSCC/RCCC congestion control—eliminating hash polarization and incast collapse without relying strictly on deadlock-prone PFC.",
-      "architectTake": "在传统 DC 里我们调 ECMP 靠五元组哈希，但在 AI AllReduce 场景下大象流极少且持续打满 400G/800G 端口，哈希冲突一旦发生就是整张 GPU 卡空等。传统 RoCEv2 靠 PFC + DCQCN 属于“走钢丝”调参，而 UEC 把乱序容忍和包喷洒下沉到传输层，真正让以太网在万卡规模具备和 InfiniBand 正面掰手腕的底气。",
-      "keyTakeaways": [
-        "UET 传输层原生容忍乱序包（OOO），彻底解放交换机 Per-Packet Spraying 能力",
-        "NSCC + RCCC 拥塞控制取代传统单一 ECN 慢反馈，针对多打一（Incast）流量响应更快",
-        "从“强制无损 PFC”走向“弹性可恢复高速以太网”，降低跨级联 PFC 死锁与 Pause Storm 风险"
-      ],
-      "tags": ["UEC 1.0", "UET", "Packet Spraying", "NSCC/RCCC", "RoCEv2"],
-      "url": "https://ultraethernet.org/"
-    },
-    {
-      "id": "intel-20261130-03",
-      "date": "2026-11-30",
-      "source": "Broadcom",
-      "category": "800G/1.6T 光模块",
-      "priority": "P0",
-      "readMinutes": 3,
-      "titleZh": "Broadcom Tomahawk 6 (102.4T) 与 1.6T 生态解析：高基数芯片如何压平 AI 胖树层级",
-      "titleEn": "Broadcom Tomahawk 6 (102.4 Tbps) & 1.6T Ecosystem: High-Radix Silicon Flattens AI Clos Tiers",
-      "summaryZh": "Broadcom Tomahawk 6（BCM78910 系列）将单芯片交换容量推至 102.4 Tbps，原生支持 64×1.6T 或 128×800G 高密度端口，并内置 UEC 兼容遥测、自适应路由以及硬件级在网集合通信（In-Network Collectives / AllReduce 卸载）。更高的芯片 Radix 意味着同等万卡集群可以用更少层级的 Leaf-Spine 拓扑承载，显著削减光模块数量与尾延迟。",
-      "summaryEn": "Broadcom's 102.4 Tbps Tomahawk 6 (BCM78910) delivers 64x1.6T or 128x800G port radix alongside native UEC telemetry, adaptive routing, and hardware In-Network Collectives (AllReduce offload). Higher switch radix allows hyperscale GPU pods to stay within 2-tier Clos architectures, slashing optics spend and tail latency.",
-      "architectTake": "计算 AI 胖树拓扑时最扎心的成本永远不是交换机本身，而是满柜子的 800G/1.6T 光模块！单芯片从 51.2T 翻倍到 102.4T，直接让 2 层 Rail-Optimized 拓扑的极限规模翻倍，省掉整个 Super-Spine 层的 2 倍光模块开销——用本站的 Fat-Tree 计算器把交换机端口基数从 64 调到 128，就能直观看到这个 BOM 差异。",
-      "keyTakeaways": [
-        "102.4 Tbps 交换容量：单框提供 64×1.6T 或 128×800G 线速转发",
-        "Radix 翻倍直接压平 3-Tier Clos 为 2-Tier，光模块成本和端到端跳数同时下降",
-        "In-Network Collectives 将部分 AllReduce 规约计算卸载到交换机 ASIC，进一步压低通信占比"
-      ],
-      "tags": ["Tomahawk 6", "102.4T", "1.6T Optics", "Switch Radix", "In-Network Compute"],
-      "url": "https://www.broadcom.com/products/ethernet-connectivity/switching"
-    },
-    {
-      "id": "intel-20261130-04",
-      "date": "2026-11-29",
-      "source": "NVIDIA Networking",
-      "category": "800G/1.6T 光模块",
       "priority": "P1",
       "readMinutes": 3,
-      "titleZh": "Cisco 联手 NVIDIA 在 OCP 推出 USFP 超高密度光模块规范：单通道 400G，剑指 6.4T~12.8T",
-      "titleEn": "Cisco & NVIDIA Unveil USFP Optical Standard at OCP: 400G/Lane Scaling from 1.6T to 12.8T",
-      "summaryZh": "在 OCP 全球峰会上，Cisco 与 NVIDIA 联合发布 USFP（Ultra-Dense Small Form Factor Pluggable）超高密度可插拔光模块路线图。USFP 面向单通道 400 Gbps 电口信号设计，带宽从 1.6T 起步扩展至 6.4T 及未来 12.8T，相比上一代封装面板密度提升约 4 倍、能效提升约 1.3 倍，并将通过开放 MSA 联盟推动生态标准化，延缓全面切换 CPO 的运维门槛。",
-      "summaryEn": "Announced jointly by Cisco and NVIDIA at OCP Global Summit, the USFP pluggable optical standard targets 400G-per-lane electrical signaling—scaling from 1.6T to 6.4T and 12.8T with ~4x front-panel density and ~1.3x power efficiency while keeping field-serviceable pluggable operations via an open MSA.",
-      "architectTake": "干过数据中心现场排障的都知道，CPO（共封装光学）虽然省电，但一旦单路激光器劣化就是整板 RMA，运维团队压力极大。Cisco 和 NVIDIA 联手推 USFP 可插拔形态，本质是在“极致密度/功耗”与“热插拔可维护性”之间找到黄金平衡点，非常务实。",
+      "titleZh": "[Cisco Blog] Scaling open networking through Cisco-validated SONiC on N9000",
+      "titleEn": "Scaling open networking through Cisco-validated SONiC on N9000",
+      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）Cisco-validated SONiC on N9000 pairs high-performance hardware with a hardened SONiC image, enabling scalable, AI-optimized data center networking with flexibility, and Nexus Dashboard integration for simplified manageme",
+      "summaryEn": "Cisco-validated SONiC on N9000 pairs high-performance hardware with a hardened SONiC image, enabling scalable, AI-optimized data center networking with flexibility, and Nexus Dashboard integration for simplified management and lifecycle operations",
+      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
       "keyTakeaways": [
-        "400G/Lane 演进路线，面向下一代 102.4T / 204.8T 智算交换机面板瓶颈",
-        "保持热插拔（Pluggable）运维习惯，避免 CPO 初期高昂的整机更换与备件成本",
-        "开放 MSA 多源协议，降低大型客户对单一光模块厂商的供应链锁定"
+        "信源：Cisco Blog，归属板块：Spectrum-X vs Nexus",
+        "点击右下角信源入口可查看完整英文原文与技术白皮书",
+        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
       ],
-      "tags": ["USFP", "OCP", "Cisco", "NVIDIA", "400G SerDes", "Pluggable Optics"],
-      "url": "https://www.networkworld.com/"
+      "tags": [
+        "Cisco",
+        "AI DC",
+        "Daily Feed"
+      ],
+      "url": "https://blogs.cisco.com/datacenter/scaling-open-networking-through-cisco-validated-sonic-on-n9000/"
     },
     {
-      "id": "intel-20261130-05",
-      "date": "2026-11-28",
+      "id": "intel-20261202-02",
+      "date": "2026-12-02",
       "source": "Cisco Blog",
       "category": "AI 安全与可观测性",
       "priority": "P1",
       "readMinutes": 3,
-      "titleZh": "安全策略下沉至 NVIDIA BlueField DPU：Cisco Hybrid Mesh Firewall 与 AI Defense 守护 Agentic 集群",
-      "titleEn": "Security Moves to the DPU: Cisco Hybrid Mesh Firewall & AI Defense Enforce Guardrails on BlueField",
-      "summaryZh": "随着企业 AI 从单轮推理演进到多智能体（Agentic AI）自主调用工具，东西向算力集群面临全新的横向渗透与越权风险。思科将 Hybrid Mesh Firewall 策略执行直接下沉到 NVIDIA BlueField DPU 硬件层，并联动 Cisco AI Defense 为企业级 AI Factory 与边缘推理节点提供零主机 CPU 开销的微隔离与运行时安全护栏。",
-      "summaryEn": "As enterprises deploy autonomous multi-agent AI frameworks, Cisco has extended Hybrid Mesh Firewall enforcement onto NVIDIA BlueField DPUs alongside Cisco AI Defense—delivering wire-speed east-west micro-segmentation and runtime agent guardrails without taxing host GPU/CPU cycles.",
-      "architectTake": "这让我想起当年在 ACI 里做 Contract + Service Graph 把防火墙引流进东西向流量的演进史！在 AI DC 里，东西向流量动辄 400G/800G，传统硬件防火墙盒子的吞吐和延迟根本接不住，把微隔离策略卸载到 DPU（SmartNIC）就是下一代“分布式 ACI Contract”。",
+      "titleZh": "[Cisco Blog] Cisco Nexus One and Cisco Secure Firewall integrations with Rafay enable fully self-service AI cloud",
+      "titleEn": "Cisco Nexus One and Cisco Secure Firewall integrations with Rafay enable fully self-service AI cloud",
+      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）Cisco and Rafay portfolio integrations help neocloud and sovereign cloud operators onboard customers faster, improve GPU utilization, and deliver secure, multi-tenant infrastructure at scale.",
+      "summaryEn": "Cisco and Rafay portfolio integrations help neocloud and sovereign cloud operators onboard customers faster, improve GPU utilization, and deliver secure, multi-tenant infrastructure at scale.",
+      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
       "keyTakeaways": [
-        "传统旁挂防火墙无法承受 AI 集群东西向大带宽，DPU 硬件卸载成必经之路",
-        "结合 Cisco AI Defense，网络层安全正式与模型/Agent 运行时安全合流",
-        "Secure AI Factory 架构正从核心超算中心向医院、制造工厂等边缘推理场景下沉"
+        "信源：Cisco Blog，归属板块：AI 安全与可观测性",
+        "点击右下角信源入口可查看完整英文原文与技术白皮书",
+        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
       ],
-      "tags": ["BlueField DPU", "Cisco AI Defense", "Micro-Segmentation", "Agentic AI"],
-      "url": "https://blogs.cisco.com/security"
+      "tags": [
+        "Cisco",
+        "AI DC",
+        "Daily Feed"
+      ],
+      "url": "https://blogs.cisco.com/datacenter/cisco-nexus-one-and-cisco-secure-firewall-integrations-with-rafay-enable-fully-self-service-ai-cloud/"
     },
     {
-      "id": "intel-20261130-06",
-      "date": "2026-11-27",
+      "id": "intel-20261202-03",
+      "date": "2026-12-02",
+      "source": "Cisco Blog",
+      "category": "Spectrum-X vs Nexus",
+      "priority": "P1",
+      "readMinutes": 3,
+      "titleZh": "[Cisco Blog] Why AI inference is becoming a networking issue",
+      "titleEn": "Why AI inference is becoming a networking issue",
+      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）An AI prompt is a distributed flow across networks, GPUs, and AI fabrics. A new white paper from Cisco, \"A Day in the Life of a Prompt,\" breaks down AI inference architecture and explains why network latency is the next ",
+      "summaryEn": "An AI prompt is a distributed flow across networks, GPUs, and AI fabrics. A new white paper from Cisco, \"A Day in the Life of a Prompt,\" breaks down AI inference architecture and explains why network latency is the next frontier.",
+      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
+      "keyTakeaways": [
+        "信源：Cisco Blog，归属板块：Spectrum-X vs Nexus",
+        "点击右下角信源入口可查看完整英文原文与技术白皮书",
+        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
+      ],
+      "tags": [
+        "Cisco",
+        "AI DC",
+        "Daily Feed"
+      ],
+      "url": "https://blogs.cisco.com/sp/why-ai-inference-is-becoming-a-networking-issue/"
+    },
+    {
+      "id": "intel-20261202-04",
+      "date": "2026-12-02",
+      "source": "Arista",
+      "category": "Spectrum-X vs Nexus",
+      "priority": "P1",
+      "readMinutes": 3,
+      "titleZh": "[Arista] Next-Gen Scale-Up Networking for AI Fabrics",
+      "titleEn": "Next-Gen Scale-Up Networking for AI Fabrics",
+      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）AI infrastructure is exploding beyond single-server boundaries. As models grow and workloads demand tightly synchronized communication across larger accelerator pools, local PCIe, CXL, and proprietary interconnects are n",
+      "summaryEn": "AI infrastructure is exploding beyond single-server boundaries. As models grow and workloads demand tightly synchronized communication across larger accelerator pools, local PCIe, CXL, and proprietary interconnects are no longer sufficient as the primary scale-up mechanism. They ",
+      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
+      "keyTakeaways": [
+        "信源：Arista，归属板块：Spectrum-X vs Nexus",
+        "点击右下角信源入口可查看完整英文原文与技术白皮书",
+        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
+      ],
+      "tags": [
+        "Arista",
+        "AI DC",
+        "Daily Feed"
+      ],
+      "url": "https://blogs.arista.com/blog/next-gen-scale-up-networking-for-ai-fabrics"
+    },
+    {
+      "id": "intel-20261202-05",
+      "date": "2026-12-02",
       "source": "Arista",
       "category": "RoCEv2 & 无损网络",
       "priority": "P1",
       "readMinutes": 3,
-      "titleZh": "AI 集群无损以太网调优复盘：为什么 ECN 标记阈值必须严守在 PFC 暂停水线之下",
-      "titleEn": "Lossless Ethernet Tuning Deep Dive: Keeping WRED ECN Thresholds Strictly Below PFC XOFF",
-      "summaryZh": "在 400G/800G RoCEv2 生产集群中，大量性能抖动并非来自硬件丢包，而是 ECN 标记水线（Kmin/Kmax）与 PFC XOFF 阈值倒挂或间距过窄所致。一旦 PFC 抢先于 ECN 触发，上游暂停帧会迅速反压扩散成拥塞树（Congestion Spreading），导致无关 GPU 通信流连带降速甚至触发 PFC Watchdog 丢包。",
-      "summaryEn": "Production 400G/800G RoCEv2 telemetry reveals that tail-latency spikes frequently stem from misconfigured WRED ECN thresholds overlapping or sitting too close to PFC XOFF watermarks—causing Pause storms and victim-flow starvation before DCQCN rate reduction can converge.",
-      "architectTake": "我在 TAC 处理过无数起“看着接口 0 丢包，但业务慢到怀疑人生”的工单，放到 RoCEv2 场景下就是典型的 PFC Storm！记住一条铁律：**ECN 是优雅的提前减速带，PFC 只是防撞气囊**。只要监控曲线里 PFC Pause Count 持续飙升而 ECN Marking Rate 偏低，十有八九就是水线设反了或 Headroom 算小了。",
+      "titleZh": "[Arista] The Many Facets of AI Fabrics",
+      "titleEn": "The Many Facets of AI Fabrics",
+      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）As computational resources scale to meet the demands of large generative artificial intelligence (AI) models, networking plays a crucial role in improving the utilization of precious cycles from accelerator processing un",
+      "summaryEn": "As computational resources scale to meet the demands of large generative artificial intelligence (AI) models, networking plays a crucial role in improving the utilization of precious cycles from accelerator processing units (XPUs). The network has become the governor of AI perfor",
+      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
       "keyTakeaways": [
-        "黄金排序：ECN Kmin < ECN Kmax < PFC XOFF < Headroom Buffer 满载上限",
-        "PFC Watchdog 必须开启（典型检测 100~200ms），宁可单流短暂恢复也不让死锁拖垮整张 Fabric",
-        "结合 Telemetry 实时比对 ECN CE 标记率与 PFC Rx/Tx Pause 计数，是 AI 网络运维的“体温计”"
+        "信源：Arista，归属板块：RoCEv2 & 无损网络",
+        "点击右下角信源入口可查看完整英文原文与技术白皮书",
+        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
       ],
-      "tags": ["RoCEv2", "ECN", "PFC Watchdog", "DCQCN", "Buffer Tuning"],
-      "url": "https://blogs.arista.com/"
+      "tags": [
+        "Arista",
+        "AI DC",
+        "Daily Feed"
+      ],
+      "url": "https://blogs.arista.com/blog/the-many-facets-of-ai-fabrics"
     },
     {
-      "id": "intel-20261130-07",
-      "date": "2026-11-26",
-      "source": "ServeTheHome",
+      "id": "intel-20261202-06",
+      "date": "2026-12-02",
+      "source": "Cisco Blog",
       "category": "Spectrum-X vs Nexus",
       "priority": "P1",
       "readMinutes": 3,
-      "titleZh": "Rail-Optimized 轨道优化拓扑实测拆解：为什么 8 卡 GPU 服务器绝不该全接同一台 Leaf",
-      "titleEn": "Why 8-GPU Servers Never Plug All NICs into One Leaf: Rail-Optimized AI Fabric Breakdown",
-      "summaryZh": "ServeTheHome 对主流 8×GPU（H200/B200）智算机柜布线与集合通信流量进行拆解：将每台服务器的 GPU #0~#7 分别接入 8 台独立的 Rail Leaf（轨道叶交换机），可使跨节点的同号 GPU（如所有节点的 GPU #3）实现单跳（1-Hop）直连，在 NVLink 域外将跨节点 AllReduce 绕行 Spine 的流量比例压到最低。",
-      "summaryEn": "A hardware-level breakdown of 8-GPU server cabling shows why Rail-Optimized topologies connect GPU NIC #0-#7 across 8 distinct Leaf switches: matching GPU ranks communicate within a single Leaf hop, slashing Spine traversal during inter-node NCCL AllReduce collectives.",
-      "architectTake": "刚从传统 ACI 过来的工程师第一眼看到 Rail-Optimized 往往会懵：传统服务器为了高可用是双网卡 vPC 接一对 Leaf，为什么 AI 服务器要 8 张网卡分接 8 台独立 Leaf？核心原因在于 AI 后端网不是做 L2 冗余，而是服务于 NCCL 的同轨（Same-Rail）高频同步，每台服务器内部还有 NVLink 高速互联兜底，逻辑完全不同！",
+      "titleZh": "[Cisco Blog] More 100G in every rack: Meet the Cisco N9348C8D-H2",
+      "titleEn": "More 100G in every rack: Meet the Cisco N9348C8D-H2",
+      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）See how the Cisco N9348C8D-H2 combines dense 100G ports, 400G uplinks, and software choice in a compact 1RU leaf switch.",
+      "summaryEn": "See how the Cisco N9348C8D-H2 combines dense 100G ports, 400G uplinks, and software choice in a compact 1RU leaf switch.",
+      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
       "keyTakeaways": [
-        "传统 DC 后端追求链路冗余（vPC/MLAG）；AI Backend Fabric 追求零冲突大吞吐与单跳同轨直连",
-        "每台 8-GPU 服务器的 NIC #i 统一接入 Rail #i Leaf，避免 GPU-to-GPU 通信无谓绕行 Spine",
-        "Frontend 管理/存储网与 Backend RDMA 计算网物理隔离，防止常规 TCP 突发污染无损队列"
+        "信源：Cisco Blog，归属板块：Spectrum-X vs Nexus",
+        "点击右下角信源入口可查看完整英文原文与技术白皮书",
+        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
       ],
-      "tags": ["Rail-Optimized", "Fat-Tree", "NCCL", "GPU Networking", "Clos"],
-      "url": "https://www.servethehome.com/category/networking/"
+      "tags": [
+        "Cisco",
+        "AI DC",
+        "Daily Feed"
+      ],
+      "url": "https://blogs.cisco.com/datacenter/more-100g-in-every-rack-meet-the-cisco-n9348c8d-h2/"
+    },
+    {
+      "id": "intel-20261202-07",
+      "date": "2026-12-02",
+      "source": "Cisco Blog",
+      "category": "AI 安全与可观测性",
+      "priority": "P1",
+      "readMinutes": 3,
+      "titleZh": "[Cisco Blog] SONiC’s next chapter with Cisco: Open choice, production confidence",
+      "titleEn": "SONiC’s next chapter with Cisco: Open choice, production confidence",
+      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）Cisco brings operational confidence to enterprise SONiC. Learn about our deployment paths, open interfaces in AI fabrics, and the essential security and day-2 operations needed to scale from hardware trust to production.",
+      "summaryEn": "Cisco brings operational confidence to enterprise SONiC. Learn about our deployment paths, open interfaces in AI fabrics, and the essential security and day-2 operations needed to scale from hardware trust to production.",
+      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
+      "keyTakeaways": [
+        "信源：Cisco Blog，归属板块：AI 安全与可观测性",
+        "点击右下角信源入口可查看完整英文原文与技术白皮书",
+        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
+      ],
+      "tags": [
+        "Cisco",
+        "AI DC",
+        "Daily Feed"
+      ],
+      "url": "https://blogs.cisco.com/datacenter/sonics-next-chapter-with-cisco-open-choice-production-confidence/"
+    },
+    {
+      "id": "intel-20261202-08",
+      "date": "2026-12-02",
+      "source": "Cisco Blog",
+      "category": "Spectrum-X vs Nexus",
+      "priority": "P1",
+      "readMinutes": 3,
+      "titleZh": "[Cisco Blog] Powering AI-ready data centers with N9000 support for ORv3",
+      "titleEn": "Powering AI-ready data centers with N9000 support for ORv3",
+      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）See how Cisco N9000 support for ORv3 helps data centers standardize and prepare for high-density AI with flexible power, cooling, and network integration.",
+      "summaryEn": "See how Cisco N9000 support for ORv3 helps data centers standardize and prepare for high-density AI with flexible power, cooling, and network integration.",
+      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
+      "keyTakeaways": [
+        "信源：Cisco Blog，归属板块：Spectrum-X vs Nexus",
+        "点击右下角信源入口可查看完整英文原文与技术白皮书",
+        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
+      ],
+      "tags": [
+        "Cisco",
+        "AI DC",
+        "Daily Feed"
+      ],
+      "url": "https://blogs.cisco.com/datacenter/powering-ai-ready-data-centers-with-n9000-support-for-orv3/"
     }
   ]
 }
