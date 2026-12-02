@@ -1,60 +1,12 @@
 {
-  "updatedAt": "2026-12-02 00:00 MYT",
+  "updatedAt": "2026-12-03 05:31 MYT",
   "pipeline": "GitHub Actions Cloud Auto-Sync",
   "model": "Cloud RSS Parser (Ollama Fallback)",
   "totalSources": 5,
   "items": [
     {
-      "id": "intel-20261202-01",
-      "date": "2026-12-02",
-      "source": "Cisco Blog",
-      "category": "Spectrum-X vs Nexus",
-      "priority": "P1",
-      "readMinutes": 3,
-      "titleZh": "[Cisco Blog] Scaling open networking through Cisco-validated SONiC on N9000",
-      "titleEn": "Scaling open networking through Cisco-validated SONiC on N9000",
-      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）Cisco-validated SONiC on N9000 pairs high-performance hardware with a hardened SONiC image, enabling scalable, AI-optimized data center networking with flexibility, and Nexus Dashboard integration for simplified manageme",
-      "summaryEn": "Cisco-validated SONiC on N9000 pairs high-performance hardware with a hardened SONiC image, enabling scalable, AI-optimized data center networking with flexibility, and Nexus Dashboard integration for simplified management and lifecycle operations",
-      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
-      "keyTakeaways": [
-        "信源：Cisco Blog，归属板块：Spectrum-X vs Nexus",
-        "点击右下角信源入口可查看完整英文原文与技术白皮书",
-        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
-      ],
-      "tags": [
-        "Cisco",
-        "AI DC",
-        "Daily Feed"
-      ],
-      "url": "https://blogs.cisco.com/datacenter/scaling-open-networking-through-cisco-validated-sonic-on-n9000/"
-    },
-    {
-      "id": "intel-20261202-02",
-      "date": "2026-12-02",
-      "source": "Cisco Blog",
-      "category": "AI 安全与可观测性",
-      "priority": "P1",
-      "readMinutes": 3,
-      "titleZh": "[Cisco Blog] Cisco Nexus One and Cisco Secure Firewall integrations with Rafay enable fully self-service AI cloud",
-      "titleEn": "Cisco Nexus One and Cisco Secure Firewall integrations with Rafay enable fully self-service AI cloud",
-      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）Cisco and Rafay portfolio integrations help neocloud and sovereign cloud operators onboard customers faster, improve GPU utilization, and deliver secure, multi-tenant infrastructure at scale.",
-      "summaryEn": "Cisco and Rafay portfolio integrations help neocloud and sovereign cloud operators onboard customers faster, improve GPU utilization, and deliver secure, multi-tenant infrastructure at scale.",
-      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
-      "keyTakeaways": [
-        "信源：Cisco Blog，归属板块：AI 安全与可观测性",
-        "点击右下角信源入口可查看完整英文原文与技术白皮书",
-        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
-      ],
-      "tags": [
-        "Cisco",
-        "AI DC",
-        "Daily Feed"
-      ],
-      "url": "https://blogs.cisco.com/datacenter/cisco-nexus-one-and-cisco-secure-firewall-integrations-with-rafay-enable-fully-self-service-ai-cloud/"
-    },
-    {
-      "id": "intel-20261202-03",
-      "date": "2026-12-02",
+      "id": "intel-20261203-01",
+      "date": "2026-12-03",
       "source": "Cisco Blog",
       "category": "Spectrum-X vs Nexus",
       "priority": "P1",
@@ -77,8 +29,8 @@
       "url": "https://blogs.cisco.com/sp/why-ai-inference-is-becoming-a-networking-issue/"
     },
     {
-      "id": "intel-20261202-04",
-      "date": "2026-12-02",
+      "id": "intel-20261203-02",
+      "date": "2026-12-03",
       "source": "Arista",
       "category": "Spectrum-X vs Nexus",
       "priority": "P1",
@@ -101,8 +53,8 @@
       "url": "https://blogs.arista.com/blog/next-gen-scale-up-networking-for-ai-fabrics"
     },
     {
-      "id": "intel-20261202-05",
-      "date": "2026-12-02",
+      "id": "intel-20261203-03",
+      "date": "2026-12-03",
       "source": "Arista",
       "category": "RoCEv2 & 无损网络",
       "priority": "P1",
@@ -125,8 +77,8 @@
       "url": "https://blogs.arista.com/blog/the-many-facets-of-ai-fabrics"
     },
     {
-      "id": "intel-20261202-06",
-      "date": "2026-12-02",
+      "id": "intel-20261203-04",
+      "date": "2026-12-03",
       "source": "Cisco Blog",
       "category": "Spectrum-X vs Nexus",
       "priority": "P1",
@@ -149,8 +101,8 @@
       "url": "https://blogs.cisco.com/datacenter/more-100g-in-every-rack-meet-the-cisco-n9348c8d-h2/"
     },
     {
-      "id": "intel-20261202-07",
-      "date": "2026-12-02",
+      "id": "intel-20261203-05",
+      "date": "2026-12-03",
       "source": "Cisco Blog",
       "category": "AI 安全与可观测性",
       "priority": "P1",
@@ -173,19 +125,19 @@
       "url": "https://blogs.cisco.com/datacenter/sonics-next-chapter-with-cisco-open-choice-production-confidence/"
     },
     {
-      "id": "intel-20261202-08",
-      "date": "2026-12-02",
+      "id": "intel-20261203-06",
+      "date": "2026-12-03",
       "source": "Cisco Blog",
-      "category": "Spectrum-X vs Nexus",
+      "category": "800G/1.6T 光模块",
       "priority": "P1",
       "readMinutes": 3,
-      "titleZh": "[Cisco Blog] Powering AI-ready data centers with N9000 support for ORv3",
-      "titleEn": "Powering AI-ready data centers with N9000 support for ORv3",
-      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）See how Cisco N9000 support for ORv3 helps data centers standardize and prepare for high-density AI with flexible power, cooling, and network integration.",
-      "summaryEn": "See how Cisco N9000 support for ORv3 helps data centers standardize and prepare for high-density AI with flexible power, cooling, and network integration.",
+      "titleZh": "[Cisco Blog] Unlock the power of scale-across with Cisco converged silicon, systems, and optics",
+      "titleEn": "Unlock the power of scale-across with Cisco converged silicon, systems, and optics",
+      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）Discover why network operators are turning to scale-across networking to meet the demands of AI traffic, why scale-across success requires converging silicon, systems, and optics, and how Cisco innovations are making it ",
+      "summaryEn": "Discover why network operators are turning to scale-across networking to meet the demands of AI traffic, why scale-across success requires converging silicon, systems, and optics, and how Cisco innovations are making it happen.",
       "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
       "keyTakeaways": [
-        "信源：Cisco Blog，归属板块：Spectrum-X vs Nexus",
+        "信源：Cisco Blog，归属板块：800G/1.6T 光模块",
         "点击右下角信源入口可查看完整英文原文与技术白皮书",
         "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
       ],
@@ -194,7 +146,55 @@
         "AI DC",
         "Daily Feed"
       ],
-      "url": "https://blogs.cisco.com/datacenter/powering-ai-ready-data-centers-with-n9000-support-for-orv3/"
+      "url": "https://blogs.cisco.com/sp/unlock-the-power-of-scale-across-with-cisco-converged-silicon-systems-and-optics/"
+    },
+    {
+      "id": "intel-20261203-07",
+      "date": "2026-12-03",
+      "source": "NVIDIA Networking",
+      "category": "Spectrum-X vs Nexus",
+      "priority": "P1",
+      "readMinutes": 3,
+      "titleZh": "[NVIDIA Networking] Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed Research",
+      "titleEn": "Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed Research",
+      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）NVIDIA and U.S. life sciences leaders are using AI to advance biomedical research, develop potential treatments and bring specialized care closer to patients. Being showcased at GTC Washington, D.C., the projects connect",
+      "summaryEn": "NVIDIA and U.S. life sciences leaders are using AI to advance biomedical research, develop potential treatments and bring specialized care closer to patients. Being showcased at GTC Washington, D.C., the projects connect biological data, scientific reasoning and laboratory experi",
+      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
+      "keyTakeaways": [
+        "信源：NVIDIA Networking，归属板块：Spectrum-X vs Nexus",
+        "点击右下角信源入口可查看完整英文原文与技术白皮书",
+        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
+      ],
+      "tags": [
+        "NVIDIA",
+        "AI DC",
+        "Daily Feed"
+      ],
+      "url": "https://blogs.nvidia.com/blog/healthcare-leaders-patients-better-treatments-speed-research/"
+    },
+    {
+      "id": "intel-20261203-08",
+      "date": "2026-12-03",
+      "source": "NVIDIA Networking",
+      "category": "Spectrum-X vs Nexus",
+      "priority": "P1",
+      "readMinutes": 3,
+      "titleZh": "[NVIDIA Networking] America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers",
+      "titleEn": "America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers",
+      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）Across the U.S., NVIDIA and its partners are expanding manufacturing capacity to meet demand for accelerated computing. In addition, NVIDIA is working with industrial software partners to help reinvent American manufactu",
+      "summaryEn": "Across the U.S., NVIDIA and its partners are expanding manufacturing capacity to meet demand for accelerated computing. In addition, NVIDIA is working with industrial software partners to help reinvent American manufacturing — from how engineers design products and factories to h",
+      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
+      "keyTakeaways": [
+        "信源：NVIDIA Networking，归属板块：Spectrum-X vs Nexus",
+        "点击右下角信源入口可查看完整英文原文与技术白皮书",
+        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
+      ],
+      "tags": [
+        "NVIDIA",
+        "AI DC",
+        "Daily Feed"
+      ],
+      "url": "https://blogs.nvidia.com/blog/america-industrial-expansion-chip-production-jobs-local-suppliers/"
     }
   ]
 }
