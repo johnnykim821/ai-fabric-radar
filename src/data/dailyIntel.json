@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-04 09:04 MYT",
+  "updatedAt": "2026-12-05 15:39 MYT",
   "pipeline": "GitHub Actions Cloud Auto-Sync",
   "model": "Cloud RSS Parser (Ollama Fallback)",
   "totalSources": 5,
   "items": [
     {
-      "id": "intel-20261204-01",
-      "date": "2026-12-04",
+      "id": "intel-20261205-01",
+      "date": "2026-12-05",
       "source": "NVIDIA Networking",
       "category": "AI 安全与可观测性",
       "priority": "P1",
@@ -29,8 +29,8 @@
       "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/"
     },
     {
-      "id": "intel-20261204-02",
-      "date": "2026-12-04",
+      "id": "intel-20261205-02",
+      "date": "2026-12-05",
       "source": "Cisco Blog",
       "category": "Spectrum-X vs Nexus",
       "priority": "P1",
@@ -53,8 +53,8 @@
       "url": "https://blogs.cisco.com/sp/why-ai-inference-is-becoming-a-networking-issue/"
     },
     {
-      "id": "intel-20261204-03",
-      "date": "2026-12-04",
+      "id": "intel-20261205-03",
+      "date": "2026-12-05",
       "source": "NVIDIA Networking",
       "category": "Spectrum-X vs Nexus",
       "priority": "P1",
@@ -77,8 +77,8 @@
       "url": "https://blogs.nvidia.com/blog/grid-data-centers/"
     },
     {
-      "id": "intel-20261204-04",
-      "date": "2026-12-04",
+      "id": "intel-20261205-04",
+      "date": "2026-12-05",
       "source": "NVIDIA Networking",
       "category": "RoCEv2 & 无损网络",
       "priority": "P1",
@@ -101,8 +101,8 @@
       "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/"
     },
     {
-      "id": "intel-20261204-05",
-      "date": "2026-12-04",
+      "id": "intel-20261205-05",
+      "date": "2026-12-05",
       "source": "Arista",
       "category": "Spectrum-X vs Nexus",
       "priority": "P1",
@@ -125,8 +125,8 @@
       "url": "https://blogs.arista.com/blog/next-gen-scale-up-networking-for-ai-fabrics"
     },
     {
-      "id": "intel-20261204-06",
-      "date": "2026-12-04",
+      "id": "intel-20261205-06",
+      "date": "2026-12-05",
       "source": "Arista",
       "category": "RoCEv2 & 无损网络",
       "priority": "P1",
@@ -149,8 +149,8 @@
       "url": "https://blogs.arista.com/blog/the-many-facets-of-ai-fabrics"
     },
     {
-      "id": "intel-20261204-07",
-      "date": "2026-12-04",
+      "id": "intel-20261205-07",
+      "date": "2026-12-05",
       "source": "Cisco Blog",
       "category": "Spectrum-X vs Nexus",
       "priority": "P1",
@@ -173,8 +173,8 @@
       "url": "https://blogs.cisco.com/datacenter/more-100g-in-every-rack-meet-the-cisco-n9348c8d-h2/"
     },
     {
-      "id": "intel-20261204-08",
-      "date": "2026-12-04",
+      "id": "intel-20261205-08",
+      "date": "2026-12-05",
       "source": "Cisco Blog",
       "category": "AI 安全与可观测性",
       "priority": "P1",
