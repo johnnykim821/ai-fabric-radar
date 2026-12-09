@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-08 18:54 MYT",
+  "updatedAt": "2026-12-09 19:14 MYT",
   "pipeline": "GitHub Actions Cloud Auto-Sync",
   "model": "Cloud RSS Parser (Ollama Fallback)",
   "totalSources": 5,
   "items": [
     {
-      "id": "intel-20261208-01",
-      "date": "2026-12-08",
+      "id": "intel-20261209-01",
+      "date": "2026-12-09",
       "source": "NVIDIA Networking",
       "category": "AI 安全与可观测性",
       "priority": "P1",
@@ -29,8 +29,8 @@
       "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/"
     },
     {
-      "id": "intel-20261208-02",
-      "date": "2026-12-08",
+      "id": "intel-20261209-02",
+      "date": "2026-12-09",
       "source": "Cisco Blog",
       "category": "Spectrum-X vs Nexus",
       "priority": "P1",
@@ -53,8 +53,8 @@
       "url": "https://blogs.cisco.com/sp/why-ai-inference-is-becoming-a-networking-issue/"
     },
     {
-      "id": "intel-20261208-03",
-      "date": "2026-12-08",
+      "id": "intel-20261209-03",
+      "date": "2026-12-09",
       "source": "NVIDIA Networking",
       "category": "Spectrum-X vs Nexus",
       "priority": "P1",
@@ -77,8 +77,8 @@
       "url": "https://blogs.nvidia.com/blog/grid-data-centers/"
     },
     {
-      "id": "intel-20261208-04",
-      "date": "2026-12-08",
+      "id": "intel-20261209-04",
+      "date": "2026-12-09",
       "source": "NVIDIA Networking",
       "category": "RoCEv2 & 无损网络",
       "priority": "P1",
@@ -101,8 +101,8 @@
       "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/"
     },
     {
-      "id": "intel-20261208-05",
-      "date": "2026-12-08",
+      "id": "intel-20261209-05",
+      "date": "2026-12-09",
       "source": "Arista",
       "category": "Spectrum-X vs Nexus",
       "priority": "P1",
@@ -125,8 +125,8 @@
       "url": "https://blogs.arista.com/blog/next-gen-scale-up-networking-for-ai-fabrics"
     },
     {
-      "id": "intel-20261208-06",
-      "date": "2026-12-08",
+      "id": "intel-20261209-06",
+      "date": "2026-12-09",
       "source": "Arista",
       "category": "RoCEv2 & 无损网络",
       "priority": "P1",
@@ -149,8 +149,32 @@
       "url": "https://blogs.arista.com/blog/the-many-facets-of-ai-fabrics"
     },
     {
-      "id": "intel-20261208-07",
-      "date": "2026-12-08",
+      "id": "intel-20261209-07",
+      "date": "2026-12-09",
+      "source": "Cisco Blog",
+      "category": "Spectrum-X vs Nexus",
+      "priority": "P1",
+      "readMinutes": 3,
+      "titleZh": "[Cisco Blog] Data center modernization: The potential $21.7M impact of Cisco UCS",
+      "titleEn": "Data center modernization: The potential $21.7M impact of Cisco UCS",
+      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）You can’t build an AI-ready future on rigid legacy infrastructure. A commissioned Forrester TEI study reveals how Cisco UCS and Intersight helped organizations reduce data center TCO and automate operations. Calculate yo",
+      "summaryEn": "You can’t build an AI-ready future on rigid legacy infrastructure. A commissioned Forrester TEI study reveals how Cisco UCS and Intersight helped organizations reduce data center TCO and automate operations. Calculate your potential savings today.",
+      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
+      "keyTakeaways": [
+        "信源：Cisco Blog，归属板块：Spectrum-X vs Nexus",
+        "点击右下角信源入口可查看完整英文原文与技术白皮书",
+        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
+      ],
+      "tags": [
+        "Cisco",
+        "AI DC",
+        "Daily Feed"
+      ],
+      "url": "https://blogs.cisco.com/datacenter/data-center-modernization-the-potential-21-7m-impact-of-cisco-ucs/"
+    },
+    {
+      "id": "intel-20261209-08",
+      "date": "2026-12-09",
       "source": "Cisco Blog",
       "category": "Spectrum-X vs Nexus",
       "priority": "P1",
@@ -171,30 +195,6 @@
         "Daily Feed"
       ],
       "url": "https://blogs.cisco.com/datacenter/more-100g-in-every-rack-meet-the-cisco-n9348c8d-h2/"
-    },
-    {
-      "id": "intel-20261208-08",
-      "date": "2026-12-08",
-      "source": "Cisco Blog",
-      "category": "AI 安全与可观测性",
-      "priority": "P1",
-      "readMinutes": 3,
-      "titleZh": "[Cisco Blog] SONiC’s next chapter with Cisco: Open choice, production confidence",
-      "titleEn": "SONiC’s next chapter with Cisco: Open choice, production confidence",
-      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）Cisco brings operational confidence to enterprise SONiC. Learn about our deployment paths, open interfaces in AI fabrics, and the essential security and day-2 operations needed to scale from hardware trust to production.",
-      "summaryEn": "Cisco brings operational confidence to enterprise SONiC. Learn about our deployment paths, open interfaces in AI fabrics, and the essential security and day-2 operations needed to scale from hardware trust to production.",
-      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
-      "keyTakeaways": [
-        "信源：Cisco Blog，归属板块：AI 安全与可观测性",
-        "点击右下角信源入口可查看完整英文原文与技术白皮书",
-        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
-      ],
-      "tags": [
-        "Cisco",
-        "AI DC",
-        "Daily Feed"
-      ],
-      "url": "https://blogs.cisco.com/datacenter/sonics-next-chapter-with-cisco-open-choice-production-confidence/"
     }
   ]
 }
