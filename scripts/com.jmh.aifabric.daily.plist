@@ -8,11 +8,10 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/zsh</string>
-    <string>-lc</string>
-    <string>cd "/Users/minhao/AI projects/Antigravity/ai-fabric-radar" &amp;&amp; python3 scripts/fetch_daily_intel.py --model qwen3.5:9b --max-items 8 &amp;&amp; git add src/data/dailyIntel.json &amp;&amp; (git diff --cached --quiet || (git commit -m "chore(intel): local Ollama daily AI DC digest" &amp;&amp; git push))</string>
+    <string>/Users/minhao/AI projects/Antigravity/ai-fabric-radar/scripts/run_local_daily.sh</string>
   </array>
 
-  <!-- 每天早上 07:30 MYT 自动运行（Mac 休眠时会在下次唤醒后补跑） -->
+  <!-- 每天早上 07:30 MYT 自动运行（合盖休眠时会在下次唤醒后自动补跑） -->
   <key>StartCalendarInterval</key>
   <dict>
     <key>Hour</key>
