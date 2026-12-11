@@ -1,5 +1,5 @@
-import React from 'react';
-import { Radio, BookOpen, Wrench, Cpu, Terminal } from 'lucide-react';
+import React, { useState } from 'react';
+import { Radio, BookOpen, Wrench, Cpu, Terminal, RefreshCw } from 'lucide-react';
 import { NavSection } from '../types';
 
 interface NavbarProps {
@@ -16,6 +16,22 @@ const NAV_ITEMS: { id: NavSection; label: string; shortLabel: string; icon: Reac
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ activeSection, onSelectSection, intelUpdatedAt }) => {
+  const [refreshing, setRefreshing] = useState(false);
+
+  const handleHardRefresh = () => {
+    if (refreshing) return;
+    setRefreshing(true);
+    setTimeout(() => {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('r', String(Date.now()));
+        window.location.replace(url.toString());
+      } catch {
+        window.location.reload();
+      }
+    }, 180);
+  };
+
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070B14]/90 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -76,11 +92,24 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onSelectSection, 
             })}
           </nav>
 
-          {/* Telemetry Status Pill */}
-          <div className="hidden lg:flex items-center gap-2.5 text-xs font-mono text-slate-400 bg-slate-900/60 border border-slate-800 px-3 py-1.5 rounded-lg shrink-0">
-            <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-slate-300">SYNC:</span>
-            <span className="text-cyan-300 tabular-nums">{intelUpdatedAt}</span>
+          {/* Right Actions: Telemetry Status Pill + Global Refresh Button */}
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="hidden xl:flex items-center gap-2 text-xs font-mono text-slate-400 bg-slate-900/60 border border-slate-800 px-2.5 py-1.5 rounded-lg">
+              <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-slate-300">SYNC:</span>
+              <span className="text-cyan-300 tabular-nums">{intelUpdatedAt}</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleHardRefresh}
+              disabled={refreshing}
+              title="强制刷新整个网站（清除缓存拉取最新内容）"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-500/40 hover:border-cyan-400 transition-all cursor-pointer disabled:opacity-70"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+              <span>{refreshing ? '刷新中...' : '刷新'}</span>
+            </button>
           </div>
         </div>
 
