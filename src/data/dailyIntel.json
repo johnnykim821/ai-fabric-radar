@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-11 09:33 MYT",
+  "updatedAt": "2026-12-12 07:30 MYT",
   "pipeline": "Local Ollama (qwen3.5:9b · M4 Pro 24GB)",
   "model": "qwen3.5:9b",
   "totalSources": 5,
   "items": [
     {
-      "id": "intel-20261211-01",
+      "id": "intel-20261212-01",
       "date": "2026-12-11",
       "source": "NVIDIA Networking",
       "category": "AI 安全与可观测性",
@@ -30,7 +30,7 @@
       "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/"
     },
     {
-      "id": "intel-20261211-02",
+      "id": "intel-20261212-02",
       "date": "2026-12-11",
       "source": "Cisco Blog",
       "category": "Spectrum-X vs Nexus",
@@ -55,7 +55,7 @@
       "url": "https://blogs.cisco.com/sp/why-ai-inference-is-becoming-a-networking-issue/"
     },
     {
-      "id": "intel-20261211-03",
+      "id": "intel-20261212-03",
       "date": "2026-12-11",
       "source": "NVIDIA Networking",
       "category": "AI 安全与可观测性",
@@ -80,7 +80,7 @@
       "url": "https://blogs.nvidia.com/blog/grid-data-centers/"
     },
     {
-      "id": "intel-20261211-04",
+      "id": "intel-20261212-04",
       "date": "2026-12-11",
       "source": "NVIDIA Networking",
       "category": "Spectrum-X vs Nexus",
@@ -105,7 +105,7 @@
       "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/"
     },
     {
-      "id": "intel-20261211-05",
+      "id": "intel-20261212-05",
       "date": "2026-12-11",
       "source": "Arista",
       "category": "Spectrum-X vs Nexus",
@@ -130,7 +130,7 @@
       "url": "https://blogs.arista.com/blog/next-gen-scale-up-networking-for-ai-fabrics"
     },
     {
-      "id": "intel-20261211-06",
+      "id": "intel-20261212-06",
       "date": "2026-12-11",
       "source": "Arista",
       "category": "UEC & 协议演进",
@@ -155,7 +155,7 @@
       "url": "https://blogs.arista.com/blog/the-many-facets-of-ai-fabrics"
     },
     {
-      "id": "intel-20261211-07",
+      "id": "intel-20261212-07",
       "date": "2026-12-11",
       "source": "Cisco Blog",
       "category": "Spectrum-X vs Nexus",
@@ -180,7 +180,7 @@
       "url": "https://blogs.cisco.com/datacenter/data-center-modernization-the-potential-21-7m-impact-of-cisco-ucs/"
     },
     {
-      "id": "intel-20261211-08",
+      "id": "intel-20261212-08",
       "date": "2026-12-11",
       "source": "Cisco Blog",
       "category": "Spectrum-X vs Nexus",
