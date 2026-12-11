@@ -11,6 +11,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { NoteCategory, TacNote } from '../types';
+import { RichMarkdown } from './RichMarkdown';
 
 interface TacNotesSectionProps {
   notes: TacNote[];
@@ -18,6 +19,7 @@ interface TacNotesSectionProps {
 
 const NOTE_CATEGORIES: ('全部' | NoteCategory)[] = [
   '全部',
+  'AI 实战项目 (Obsidian)',
   'AI 网络可观测性 (HPE 视角)',
   'ACI / Nexus 排障实战',
   '传统 DC → AI DC 演进',
@@ -226,9 +228,7 @@ export const TacNotesSection: React.FC<TacNotesSectionProps> = ({ notes }) => {
                 return (
                   <div key={idx} className="space-y-3">
                     <h4 className="text-base sm:text-lg font-bold text-slate-100">{sec.heading}</h4>
-                    <p className="text-sm sm:text-[15px] text-slate-300 leading-7 whitespace-pre-line">
-                      {sec.body}
-                    </p>
+                    <RichMarkdown content={sec.body} />
 
                     {sec.callout && (
                       <div className="rounded-lg border-l-2 border-l-amber-400 bg-amber-500/10 border border-amber-500/20 p-3.5 flex items-start gap-2.5">

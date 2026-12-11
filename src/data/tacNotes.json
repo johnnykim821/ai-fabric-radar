@@ -1,5 +1,52 @@
 [
   {
+    "id": "obs-kl-fairway-ai-34bb73",
+    "date": "2026-12-08",
+    "category": "AI 实战项目 (Obsidian)",
+    "sourceBadge": "Obsidian 脱敏同步 · 01-Notes/AI projects",
+    "readMinutes": 23,
+    "difficulty": "实战",
+    "title": "KL Fairway (kl-golf-hub) 全链路工程解剖 & 小白技术百科（V2）",
+    "subtitle": "版本 V2 · 75 次提交 · 31195+ 行代码 · Repo: https://github.com/johnnykim821/kl-golf-hub",
+    "tldr": "更新基准：2026-12-08（截至 commit be1120a，累计 9 天、75 次 Git 提交、31,195+ 行核心代码、11 个本地脚本、7 份 Supabase SQL 脚本）。 本文专为零基础 AI 学习者重写：前半部分用大白话逐个教会你本项目用到的全部 19 项核心技术（从 React 19 到 Ollama），后半部分完整拆解最新一轮重磅升级（球场自动改单 Worker、2026 球友大师赛、网站流量分析后台、武侠修炼体系）与全链路架构。",
+    "tags": [
+      "AI学习",
+      "AI-Agent",
+      "小白全栈入门",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind",
+      "Leaflet"
+    ],
+    "sections": [
+      {
+        "heading": "导读与背景",
+        "body": "> [!note]\n> **更新基准**：2026-12-08（截至 commit `be1120a`，累计 **9 天、75 次 Git 提交、31,195+ 行核心代码、11 个本地脚本、7 份 Supabase SQL 脚本**）。\n> 本文专为零基础 AI 学习者重写：前半部分用大白话逐个教会你本项目用到的**全部 19 项核心技术（从 React 19 到 Ollama）**，后半部分完整拆解**最新一轮重磅升级（球场自动改单 Worker、2026 球友大师赛、网站流量分析后台、武侠修炼体系）**与全链路架构。"
+      },
+      {
+        "heading": "第一章：零基础小白技术栈百科（一个个彻底学懂！）",
+        "body": "很多新手看到 `React 19 + TypeScript + Vite 6 + Tailwind v4 + Leaflet + Canvas` 这一串名词就头大。其实把一个网站想象成**“开一家高科技高尔夫俱乐部”**，每个技术各司其职，非常简单：\n\n---\n\n### A. 前端界面 7 大件（访客在手机/电脑上直接看到和玩到的部分）\n\n#### 1. React 19 ——「乐高积木界面引擎」\n- **大白话比喻**：传统写网页像用一块整木头雕房子，改一扇窗可能要把整堵墙拆了；**React** 是把网页拆成一块块可复用的**乐高积木（组件 Component）**——比如新闻卡片、球星弹窗、记分板、大师赛投票面板，每个积木管好自己的数据。\n- **核心魔法（数据驱动界面）**：你不需要手动命令浏览器“把第 3 行文字改成 89 杆”。你只管改数据状态（`useState`），React 会自动算出来画面哪里变了，瞬间把页面局部刷新好。\n- **19 是什么意思？** React 的第 19 代最新主版本，性能和表单状态处理更顺滑。\n- **在本项目里在哪用？** 整个 `src/components/` 目录下的 **19 个 `.tsx` 组件文件**（如 `src/App.tsx`、`SquadBookingPanel.tsx`、`MastersScoreboardPanel.tsx`）。\n- **小白配合 AI 要学到什么程度？** 只要懂 3 个概念：**组件（积木块）**、**Props（父积木传给子积木的参数）**、**State（积木自己会变的数据，如当前选了哪个 Tab）**。\n\n#### 2. TypeScript (TS) ——「带安检门的 JavaScript」\n- **大白话比喻**：浏览器天生只懂 **JavaScript (JS)**，但纯 JS 太随性了——你把数字 `89` 当成文字 `\"89\"` 算加法，它运行到一半才突然报错崩溃。**TypeScript** 就是在 JS 外面加了一道**机场安检门（类型检查）**：提前规定好“球友成绩 `score` 必须是数字、`memberId` 只能是 7 位球友代号之一”。\n- **为什么 AI 编程特别爱用 TS？** 因为每次 AI 改完代码，只要跑一下 `tsc -b`（TypeScript 编译器），哪怕少写了一个字段或拼错一个属性名，安检门会立刻指着具体行号报红，AI 就能自动修好，**大幅减少上线后的低级 Bug**！\n- **在本项目里在哪用？** 所有 `.ts` 和 `.tsx` 文件，特别是总数据结构说明书 `src/types.ts`（你可以把它当成全项目的“数据字典”）。\n- **小白要学到什么程度？** 看懂 `interface`（定义对象长什么样）和 `type`（定义允许的值范围）即可。\n\n#### 3. Vite 6 ——「极速施工队 & 打包机」\n- **大白话比喻**：浏览器其实**直接看不懂** `.tsx`（React + TypeScript）和 Tailwind 语法。你需要一个“翻译 + 压缩打包工厂”把咱们写的几十个源码文件，编译成浏览器原生能秒开的普通 `.html` + `.js` + `.css` 文件。**Vite**（法语“快”的意思）就是目前最快的现代化前端打包机。\n- **它的两大工作模式**：\n  - `npm run dev`（本地施工模式）：在你 Mac 上起一个本地预览网址，改一行代码 **0.05 秒**实时刷新画面。\n  - `npm run build`（打包上线模式）：先让 TypeScript 安检（`tsc -b`），再把整个网站压缩打包进 `dist/` 文件夹，交给 GitHub Pages 上线。\n- **在本项目里在哪用？** 配置文件 `vite.config.ts`（里面的 `base: './'` 保证了打包后的网站丢到任意路径都能正常加载图片和脚本）。\n\n#### 4. Tailwind CSS v4 ——「原子级快捷装修贴纸」\n- **大白话比喻**：网页长得好不好看靠 **CSS（装修样式）**。传统写法要开一个单独的 `.css` 文件起各种类名（`.golf-card-header-title`），改样式要来回切文件；**Tailwind CSS** 把所有常见样式做成了极短的“贴纸”，直接贴在 HTML 标签的 `className` 上：\n  - `bg-emerald-900` = 深祖母绿背景\n  - `rounded-xl` = 大圆角\n  - `p-4` = 内边距 16px\n  - `md:grid-cols-2` = 手机端单列，电脑端自动变两列（响应式适配）\n- **为什么特别适合 AI？** AI 写组件时不用在两个文件之间来回对暗号，一眼就能把结构和颜值一起写完，且很难产生样式串台污染。\n- **在本项目里在哪用？** 几乎所有组件的 `className=\"...\"` 里，以及入口样式 `src/index.css`。\n\n#### 5. Leaflet ——「开源交互式地图画框」\n- **大白话比喻**：你想在网页上放一张能双指缩放、拖拽、点图钉弹卡片的吉隆坡地图，总不能从零手写地图缩放引擎。**Leaflet** 就是一个轻量免费的“地图画框”，你只需要给它喂**底图瓦片（Tile Layer）**和**经纬度坐标**，它就能瞬间变出一张丝滑的交互地图。\n- **本项目的聪明之处**：为了**中国大陆免 VPN 直连**，我们在 Leaflet 这个画框里没有填 Google Maps，而是填了**高德中文地图** + **Esri 卫星航拍图**一键切换！\n- **在本项目里在哪用？** `src/components/CoursesSection.tsx`（以 Tropika Bukit Jalil 住处为圆心，展示 13 座 KL 球场并按距离排序）。\n\n#### 6. HTML5 Canvas（对比 SVG & Web Audio API）——「浏览器里的 60 帧动画画板」\n- **大白话比喻**：普通网页标签（按钮、表格、文字）适合做信息展示，但如果要画**每秒刷新 60 次的 2.5D 高尔夫挥杆动画、飞行的球体、ProTracer 红色弹道轨迹、风向粒子和水花**，普通标签会卡成幻灯片。**HTML5 Canvas** 就是浏览器给你划出的一块高速“像素画布”，配合 JavaScript 物理公式（重力、风速、摩擦滚动），直接在屏幕上像动画片一样一帧帧画出来！\n- **顺便区分 2 个亲戚技术（本项目都用到了）**：\n  - **SVG（矢量蓝图）**：放大 100 倍都不糊的数学线条图形，适合画静态/半静态的球洞码数本俯视图 → 用在 `src/components/HoleBlueprintSvg.tsx`。\n  - **Web Audio API（纯代码音效合成器）**：不用下载 MP3 音频文件，直接用浏览器数学波形实时合成“一号木清脆击球声、进洞清脆落杯声、进水扑通声” → 用在 `src/utils/golfAudio.ts`。\n- **Canvas 在本项目里在哪用？** `src/components/GolfSceneCanvas.tsx`（2,270 行纯 Canvas 2.5D 渲染引擎）和 `src/components/GolfGameSection.tsx`。\n\n#### 7. Lucide React ——「统一风格的极简矢量图标包」\n- **大白话比喻**：网页导航栏和按钮里那些精致的小旗子、奖杯、日历、地球、刷新图标，不需要找设计师一张张画 PNG。**Lucide React** 提供了上千个风格统一的轻量矢量图标，写一句 `<Trophy className=\"w-4 h-4\" />` 就出来了。\n\n---\n\n### B. 后端与数据库 4 大件（让 7 位球友多手机实时同步数据）\n\n#### 8. Supabase ——「开箱即用的云端后端全家桶（BaaS）」\n- **大白话比喻**：传统做全栈网站，你得租阿里云/AWS 服务器、装 Linux、装数据库、写 Node/Python 后端接口、配 HTTPS 证书、防黑客攻击。**Supabase**（Backend-as-a-Service）帮你把这些脏活全包了，点几下鼠标就在新加坡机房给你一台免费的 **PostgreSQL 数据库 + 自动生成的 HTTPS API**。\n- **在本项目里在哪用？** 前端统一通过 `src/services/golfBackend.ts` 发请求给它。\n\n#### 9. PostgreSQL & SQL ——「带铁血规矩的云端电子表格」\n- **大白话比喻**：**PostgreSQL** 是世界顶级的开源数据库，你可以把它理解成**加强版 Excel**（一张表就是一张 Sheet，比如 `kl_users` 用户表、`kl_rounds` 下场记录表、`kl_masters_ballots` 大师赛匿名投票表）；**SQL** 就是跟数据库对话、建表和查数据的语言。\n- **为什么比普通表格厉害？** 它支持**数据库级硬约束**：比如 `squad_member_id UNIQUE` 保证 7 位核心球友每人只能被认领一次，哪怕两个人同一毫秒点注册，数据库也能守住绝不重号！\n- **在本项目里在哪用？** `supabase/` 目录下的 **7 份 `.sql` 文件**（基础 `schema.sql` + 6 份增量升级脚本）。\n\n#### 10. RLS（行级安全）& RPC（安全存储过程）——「银行柜台保安系统」\n- **大白话比喻**：因为我们的前端是公开网页，浏览器里的 `SUPABASE_ANON_KEY` 谁都能看到。那怎么防坏人直接删库或偷看别人密码？\n  - **RLS（Row Level Security）**：相当于把银行金库大门焊死——禁止任何人直接读写底层表！\n  - **RPC（`SECURITY DEFINER` 存储过程）**：相当于银行柜台的防弹玻璃小窗口（例如 `kl_login`、`kl_masters_submit_ballot`、`kl_admin_get_analytics`）。访客只能从窗口递纸条，后台函数验完密码哈希（`bcrypt`）或验证是 `JMH` 队长身份后，才允许改特定几行数据！\n\n#### 11. JSON & `localStorage` ——「通用数据纸箱」与「浏览器本地小抽屉」\n- **JSON**：长成 `{\"player\": \"JMH\", \"pb\": 91}` 这样的大括号键值对格式，是前端 JS、后端 Python、数据库、AI 大模型（Ollama）之间**共同听得懂的“世界语”**。\n- **`localStorage`**：每个浏览器自带的本地小抽屉（关网页也不丢）。本项目用来存你的登录会话 Token，以及在没配 Supabase 时自动充当离线演示数据库。\n\n---\n\n### C. 本地自动化与机器人 4 大件（跑在你自己 Mac 里的幕后管家）\n\n#### 12. Python（纯标准库 vs `requests`）——「万能胶水自动化脚本」\n- **大白话比喻**：Python 语法像读英文，最擅长写“抓网页、处理 JSON、调 AI 接口、模拟 App 请求”的自动化小工具。\n- **本项目里的精妙区分**：\n  - 给 **GitHub 云端沙盒 + 本地共跑** 的 6 个数据脚本：坚持 **100% 纯标准库（0 `pip install`）**，永不报缺包错。\n  - **只在本机 Mac 跑** 的球场改单系统（`booking_sync_worker.py` & `golf_edit_booking.py`）：用了经典第三方库 `requests`，利用 `requests.Session()` 保持长连接与清晰头信息，稳定对接球场 App 接口。\n\n#### 13. Bash Shell 脚本 (`.sh`) ——「终端命令流水线指挥官」\n- **大白话比喻**：把你平时在终端里一行行手动敲的命令（`git pull` → 跑脚本 1 → 跑脚本 2 → `git commit` → `git push`）按顺序写进一个 `.sh` 文件，一键全自动连招执行（如 `scripts/daily_sync.sh`）。\n\n#### 14. macOS `launchd` (`.plist`) ——「Mac 系统自带的隐形闹钟与保安」\n- **大白话比喻**：写好了脚本，总不能每天早上定闹钟自己起床敲命令吧？macOS 内置的后台守护管家叫 **`launchd`**，你只要给它一张 XML 格式的“任务卡（`.plist`）”，它就能在后台默默按点执行：\n  - 任务卡 #1（`com.klgolfhub.daily.plist`）：**定时闹钟模式**（`StartCalendarInterval`），每天 `06:30` 唤醒跑新闻/排名/Ollama 精译。\n  - 任务卡 #2（`com.klgolfhub.booking-worker.plist`）：**心跳巡逻模式**（`StartInterval: 25`），**每 25 秒巡检一次**本机订场日志和云端改单任务队列！\n\n#### 15. `.env.local` & `.gitignore` & GitHub Secrets ——「密码保险箱三件套」\n- **大白话比喻**：你的 GitHub 仓库是公开的，如果把球场 App 密码（`BJ_PASSWORD`）、球友会员号或 `BOOKING_BOT_SECRET` 直接写进代码，一 `git push` 全世界都能看到！\n- **标准安全做法**：\n  - 本地敏感密码全放进 `.env.local`，并在 `.gitignore` 里拉黑它（Git 永远无视它，绝不上传）；\n  - 云端构建需要的凭证存进 GitHub 网页后台的 **Secrets**，打包时由系统秘密注入。\n\n---\n\n### D. 云端沙盒、发布与 AI 4 大件\n\n#### 16. Git & GitHub ——「代码时光机」与「云端总仓库」\n- **Git**：记录你每一次改动的“游戏存档点（Commit）”，改坏了随时回档；现在本项目已经攒了 **75 个清晰存档**。\n- **GitHub**：把本地代码存档同步到云端，同时作为自动化触发中枢（推一次代码，自动触发网站重新构建上线）。\n\n#### 17. GitHub Actions（Runner 沙盒）——「免费的云端一次性虚拟机」\n- **大白话比喻**：每次触发工作流（`.github/workflows/*.yml`），GitHub 免费在云端临时给你开一台全新的 Ubuntu Linux 虚拟机（无 GPU），跑完指定脚本或 `npm run build` 后立刻销毁。不花一分钱，却拥有了 7×24 云端定时任务和自动构建工厂。\n\n#### 18. GitHub Pages ——「免费全球静态网页展厅」\n- **大白话比喻**：把 Vite 打包好的 `dist/` 静态文件往展厅一放，GitHub 免费给你一个 HTTPS 网址（`https://johnnykim821.github.io/kl-golf-hub/`），全球手机电脑直接打开。\n\n#### 19. Ollama (`qwen3.5:9b`) & API / RSS ——「本机离线 AI 大脑」与「数据信使」\n- **RSS**：新闻网站专门给机器读的纯文本目录清单（XML 格式），抓起来比爬网页稳定得多。\n- **API（REST HTTP）**：软件之间按约定网址和 JSON 格式互相要数据/下指令的“点菜接口”（本项目调了 ESPN API、OWGR API、OpenStreetMap API、Supabase RPC API、球场 App API、Ollama API）。\n- **Ollama**：让你在自己 MacBook Pro (M4 Pro) 上**免费离线运行开源大模型（`qwen3.5:9b`）**的工具，并暴露本机接口 `http://localhost:11434/api/generate` 供 Python 脚本直接调用，0 API 费用、隐私不出本机。"
+      },
+      {
+        "heading": "第二章：12/06 → 12/08 最新四大重磅升级拆解（52 → 75 提交）",
+        "body": "在第一版手册（12/06，52 次提交）之后，短短两天内网站又一口气新增了 **23 次提交、12,500+ 行代码**，从“资讯 + 记分 + 小游戏”正式进化成了**“打通真实线下球场订位 + 办杯赛 + 看运营数据”的全功能俱乐部操作系统**！\n\n```mermaid\nflowchart LR\n  subgraph NEW1[\"升级 1 · 每周订场 RSVP + 自动改单 Worker\"]\n    WEB_RSVP[\"网页 SquadBookingPanel\\n球友报名 / 队长点提交改单\"] --> SUPA_Q[\"Supabase 任务队列\\nkl_weekly_bookings\"]\n    LOG_FILE[\"Mac 本地抢坑日志\\n~/bin/golf_booking.log\"] --> WORKER[\"booking_sync_worker.py\\n每 25 秒 launchd 巡检\"]\n    SUPA_Q <-->|\"拉取待改单 / 回写结果\"| WORKER\n    WORKER -->|\"仅在提交时触发\"| EDIT[\"golf_edit_booking.py\\n登录球场 App 改 3 位会员号\"]\n    EDIT --> CLUB[\"Bukit Jalil 球场后端\\nAlbatrozz ClubApp API\"]\n  end\n```\n\n### 升级 1：每周周六订场 RSVP + 本地 Mac 自动改单机器人（最硬核的系统工程！）\n用 **“云端数据库当任务信箱 + 本机 Mac 当执行工人（Queue-Worker 模式）”**，打通了公网网页和本地私密球场脚本：\n- **只读本地日志上墙（零轮询登录球场 App 防风控）**：`scripts/booking_sync_worker.py` 每 25 秒（由 `com.klgolfhub.booking-worker.plist` 唤醒）检查本机 `~/bin/golf_booking.log`，发现新抢到的周六坑位自动同步上墙到 `SquadBookingPanel.tsx`。\n- **提前预约 & 自动借空闲会员号**：周三抢坑前即可提前选好同组球友；同卡球友一起打时自动借用空闲球友会员号避免冲突。\n- **按需登录改单**：只有队长在网页点提交，Supabase（`upgrade_booking.sql`）生成待改单任务，Worker 拉取后才调用 `golf_edit_booking.py` 登录球场完成 `加锁 → 删 Guest 写 3 位会员号 → 解锁 → 二次校验`，再回写结果。\n\n### 升级 2：2026 Bukit Jalil Masters 球友大师赛全套赛事系统\n- 文件：`MastersTournamentPanel.tsx` + `MastersScoreboardPanel.tsx`（3,000+ 行）+ `supabase/upgrade_masters.sql`。\n- 亮点：**RSVP 报名门控**（先报名才展开投票）+ **顺序防跳过单选匿名投票**（日期/赛制/让杆/分组，个人赛制自动跳过分组）+ **匿名投票看板 & 微信战报一键复制** + **多赛制实时记分板**。\n\n### 升级 3：JMH 专属网站流量分析后台（自建轻量 Analytics）\n- 文件：`AdminAnalyticsSection.tsx`（534 行）+ `supabase/upgrade_analytics.sql`（321 行）。\n- 切换 Tab 时静默调用 `trackPageView` 写入 `kl_page_views`，仅 JMH 队长可见近 7/14/30/365 天访客趋势、来源（直接访问/微信内打开）、设备（手机/平板/电脑）和板块热度——0 第三方追踪脚本、国内免梯不丢数据。\n\n### 升级 4：球友圈文化灵魂 + 全局体验打磨\n- **金庸武侠修炼进度**（`src/data/martialArts.ts`）：7 人专属绝学（降龙十八洞/葵花宝典/独孤九杆/乾坤大挪移/六脉神切/黯然销魂挥/凌波微步），境界进度直接挂钩真实 PB。\n- **每周轮播高球互怼金句**（`src/data/weeklyGolfQuotes.ts`）+ 全局刷新按钮 + Odyssey Toulon 推杆库扩充。"
+      },
+      {
+        "heading": "第三章：最新完整 11 个本地脚本总览表",
+        "body": "| 阵营 | 文件名 | 运行频率 | 依赖特点 | 核心作用 |\n| :--- | :--- | :--- | :--- | :--- |\n| **每日内容自动化** | `scripts/com.klgolfhub.daily.plist` | 每天 06:30 | macOS `launchd` | 定时唤醒 `daily_sync.sh` |\n| **每日内容自动化** | `scripts/daily_sync.sh` | 每天 06:30 | Bash + Git | 双向防冲突 rebase（`-X ours` / `-X theirs`）+ 串跑 3 个 Python + 自动 push |\n| **每日内容自动化** | `scripts/update_news.py` | 每日（本地+云端） | 纯标准库 + 可选 Ollama | 抓 7 大 RSS → 均衡选 12 条 → Ollama 中文精译（带缓存）或英文兜底 |\n| **每日内容自动化** | `scripts/update_rankings.py` | 每日（本地+云端） | 纯标准库 | 抓 ESPN 3 大巡回赛实时榜 + OWGR 男子 Top 30 |\n| **每日内容自动化** | `scripts/update_player_profiles.py` | 每日 + 每周一 WITB | 纯标准库 + `sips` + Ollama | 球星头像本地化压缩 + 简介生成 + 每周一 WITB 同步（防降级日期守卫） |\n| **线下订场联动（新增）** | `scripts/com.klgolfhub.booking-worker.plist` | **每 25 秒心跳** | macOS `launchd` | 后台常驻巡检 `booking_sync_worker.py --once` |\n| **线下订场联动（新增）** | `scripts/booking_sync_worker.py` | 每 25 秒 | Python + `requests` | 读本机 `golf_booking.log` 上墙 + 轮询 Supabase 改单队列并回写结果 |\n| **线下订场联动（新增）** | `scripts/golf_edit_booking.py` | 仅改单时调用 | Python + `requests` | 对接 Bukit Jalil 球场接口：验会员、锁单、删 Guest 写 3 人、借空闲会员号、解锁校验 |\n| **一次性地理/资产构建** | `scripts/fetch_osm_holes.py` | 一次性离线跑 | 纯标准库 | 抓 OpenStreetMap 13 座 KL 球场矢量并用旋转矩阵对齐发球台→果岭坐标系 |\n| **一次性地理/资产构建** | `scripts/download_official_hole_maps.py` | 一次性离线跑 | 纯标准库 + `sips` | 抓 5 家 KL 球场官网共 90 张球洞图并统一压缩到 `public/hole-maps/` |\n| **外部 Agent CLI** | `scripts/log_round.py` | 手动 / Bot 触发 | 纯标准库 | 面向 OpenClaw + Telegram 的命令行记分/练球打卡并一键 `--push` |"
+      },
+      {
+        "heading": "第四章：全链路架构图 & 算力 / AI / MCP 速查",
+        "body": "```mermaid\nflowchart TB\n  subgraph MAC[\"你的本地 MacBook Pro (M4 Pro)\"]\n    L1[\"launchd #1 (每天 06:30)\\ndaily_sync.sh + Ollama qwen3.5:9b\"]\n    L2[\"launchd #2 (每 25 秒)\\nbooking_sync_worker.py\"]\n    LOG[\"本机抢坑日志\\n~/bin/golf_booking.log\"] --> L2\n    L2 -->|\"按需触发改单\"| EDIT[\"golf_edit_booking.py\\n(.env.local 私有密钥)\"]\n  end\n\n  subgraph GH[\"GitHub 云端沙盒 & 静态托管\"]\n    REPO[\"Git Repo (main · 75 commits)\"]\n    ACT1[\"Actions 沙盒 #1: daily-news.yml\\nUbuntu VM · 每天 06:00 兜底 + 保活\"]\n    ACT2[\"Actions 沙盒 #2: deploy.yml\\nUbuntu VM · Node 24 打包 dist/\"]\n    PAGES[\"GitHub Pages 全球 CDN\"]\n  end\n\n  subgraph CLOUD[\"云端服务 & 外部系统\"]\n    SUPA[\"Supabase (新加坡)\\n账号/战绩/订场队列/大师赛/流量统计\"]\n    CLUB[\"Bukit Jalil 球场 App 后端\"]\n    RSS[\"全球 RSS / ESPN / OWGR\"]\n  end\n\n  subgraph USER[\"球友手机 / 电脑浏览器\"]\n    SPA[\"React 19 + TS + Tailwind + Leaflet + Canvas\\n9 大页面 + 2.5D 小游戏 + 静默埋点\"]\n  end\n\n  L1 -->|\"06:30 中文精译 push\"| REPO\n  ACT1 -->|\"06:00 英文兜底 push\"| REPO\n  ACT1 -->|\"每日保活 Ping\"| SUPA\n  L1 & ACT1 --> RSS\n  REPO -->|\"push / workflow_run\"| ACT2 --> PAGES --> SPA\n  SPA <-->|\"RLS + 安全 RPC\"| SUPA\n  L2 <-->|\"25 秒拉取改单队列 / 同步坑位\"| SUPA\n  EDIT -->|\"登录改 4 人名单\"| CLUB\n```\n\n> [!important] 算力与 AI 真相速查\n> - **MCP = 0 个，自定义 Skill = 0 个**：全程靠 Antigravity 内置原子工具 + 人机 75 次小步迭代完成。\n> - **开发期算力**：Google 云端出“大脑”（LLM 推理 + 联网搜索），你的 Mac 出“双手”（本地读写/编译/试跑/Git）。\n> - **运行期 0 元四方算力接力**：你的 Mac（06:30 Ollama 精译 + 25 秒订场 Worker）+ GitHub Actions/Pages（免费云端沙盒与托管）+ Supabase Free Tier（新加坡云数据库）+ 访客手机浏览器（前端渲染与 60fps Canvas 游戏）。"
+      },
+      {
+        "heading": "第五章：给小白的「30 天按图索骥学习路线」",
+        "body": "| 周次 | 学习主题 | 在本项目里看哪几个文件（边看边问 AI） | 过关标准 |\n| :---: | :--- | :--- | :--- |\n| **第 1 周** | **网页地基 + React + Tailwind + TS** | `package.json`、`src/types.ts`、`src/App.tsx`、`NewsSection.tsx` | 看懂组件、`useState`、Tailwind 类名，亲手改一句文案并跑通 `npm run dev` |\n| **第 2 周** | **地图、画板与前后端数据流** | `CoursesSection.tsx`（Leaflet）、`HoleBlueprintSvg.tsx`（SVG）、`GolfSceneCanvas.tsx`（Canvas） | 分清什么时候用 HTML/Tailwind、什么时候用 Leaflet、SVG 和 Canvas |\n| **第 3 周** | **Python 自动化 + 本地 Ollama + 安全密钥** | `update_news.py`、`daily_sync.sh`、`booking_sync_worker.py`、`.env.example` | 自己写一个 30 行 Python 调本机 `localhost:11434` Ollama，理解 Queue-Worker 模式 |\n| **第 4 周** | **Supabase 云数据库 + GitHub Actions CI/CD** | `daily-news.yml`、`deploy.yml`、`upgrade_analytics.sql` | 懂 RLS + RPC 防越权原理，自己新建仓库跑通一次自动部署 |"
+      }
+    ]
+  },
+  {
     "id": "note-hpe-to-ai-observability",
     "date": "2026-11-29",
     "category": "AI 网络可观测性 (HPE 视角)",
@@ -9,7 +56,13 @@
     "title": "从 HPE SiteScope / BSM 到 AI 智算集群：为什么传统 SNMP 监控在 RoCEv2 时代彻底失明？",
     "subtitle": "结合 10 年 Cisco DC TAC 与早期 HPE L3 监控 Escalation 经验，重构 GPU 集群网络可观测性体系",
     "tldr": "传统企业网看重 5 分钟 SNMP 均值与接口 Up/Down；但在 400G/800G AI 集群里，一次持续 800 微秒的 Incast 微突发就足以把千卡训练任务拖慢 30%。从 HPE BSM 的“业务影响映射”思维出发，AI 网络监控必须完成从轮询到亚秒级 Telemetry、从设备指标到 JCT（任务完成时间）关联的跃迁。",
-    "tags": ["AI 可观测性", "HPE BSM 思维迁移", "gNMI Telemetry", "PFC Storm", "Microburst"],
+    "tags": [
+      "AI 可观测性",
+      "HPE BSM 思维迁移",
+      "gNMI Telemetry",
+      "PFC Storm",
+      "Microburst"
+    ],
     "sections": [
       {
         "heading": "1. 监控老兵的既视感：为什么“指标全绿，但训练极慢”？",
@@ -38,7 +91,13 @@
     "title": "传统 DC (ACI / EVPN) 与 AI Fabric 架构的 7 个底层认知反转",
     "subtitle": "为什么传统网络老兵学 AI DC 时，最难的不是新命令，而是打破 10 年积累的肌肉记忆？",
     "tldr": "传统企业数据中心面向的是成千上万条短连接“老鼠流（Mice Flows）”，设计核心是租户隔离、高可用冗余与多业务灵活编排；AI 训练后端网络面向的是极少量、高度同步、瞬间打满 400G/800G 端口的“大象流（Elephant Flows）”。理解这 7 个维度的反转，就能瞬间打通 AI Fabric 任督二脉。",
-    "tags": ["Cisco ACI", "AI Fabric", "Rail-Optimized", "ECMP 极化", "RoCEv2 vs TCP"],
+    "tags": [
+      "Cisco ACI",
+      "AI Fabric",
+      "Rail-Optimized",
+      "ECMP 极化",
+      "RoCEv2 vs TCP"
+    ],
     "sections": [
       {
         "heading": "1. 流量画像：数百万条 TCP 小流 vs 几十条 400G RDMA 同步巨流",
@@ -65,7 +124,13 @@
     "title": "Cisco ACI 疑难丢包排障黄金路径：从 Contract/Endpoint 核查到 Cloud Scale ASIC ELAM 实锤",
     "subtitle": "10 年 ACI TAC 现场提炼的 4 步定界法，拒绝盲猜，3 分钟锁定硬件丢包原因",
     "tldr": "面对 ACI 业务间歇性不通或单向丢包，新手往往在 APIC GUI 里翻半小时 Fault；老兵的标准动作是：先核对 Endpoint 学习路径与 VRF/pcTag 映射，再用 `ftriage` 确认路径，最后直接在 Ingress/Egress Leaf 祭出 Cloud Scale ASIC `ELAM`（Embedded Logic Analyzer Module）抓硬件转发向量，一锤定音看出是 `SECURITY_GROUP_DENY`、`REDIRECT` 还是底层 L2/L3 查表异常。",
-    "tags": ["Cisco ACI", "ELAM", "TAC 排障", "Cloud Scale ASIC", "Contract Drop"],
+    "tags": [
+      "Cisco ACI",
+      "ELAM",
+      "TAC 排障",
+      "Cloud Scale ASIC",
+      "Contract Drop"
+    ],
     "sections": [
       {
         "heading": "Step 1: 别急着抓包，先确认 Endpoint 表项与 COOP 一致性",
@@ -94,7 +159,13 @@
     "title": "Nexus 9000 (Cloud Scale GX2) RoCEv2 无损队列排障清查清单",
     "subtitle": "排查 PFC Pause 暴涨、ECN 不标记、RDMA 吞吐腰斩的 5 条核心 CLI",
     "tldr": "在 Nexus 9300-GX2 / 9364D 等平台上跑 400G RoCEv2 时，最常见的三大坑是：DSCP-to-CoS 信任边界未对齐、ECN 队列未绑定到正确 qos-group、以及光模块 FEC 纠错前误码率（Pre-FEC BER）升高导致隐性重传。以下 5 条命令是上机第一分钟的必跑体检。",
-    "tags": ["Nexus 9000", "NX-OS", "RoCEv2", "PFC Watchdog", "QoS Queueing"],
+    "tags": [
+      "Nexus 9000",
+      "NX-OS",
+      "RoCEv2",
+      "PFC Watchdog",
+      "QoS Queueing"
+    ],
     "sections": [
       {
         "heading": "1. 快速核对 PFC 暂停帧与 Watchdog 触发记录",
@@ -118,12 +189,18 @@
     "title": "Cisco ACI 生产环境高频致命 Fault Top 5 速查与应急止血手册",
     "subtitle": "APIC 集群脑裂、TCAM 耗尽、VTEP 不可达与物理口 CRC 抖动的 TAC 标准处置流程",
     "tldr": "面向一线运维与二线团队整理的 ACI 核心 Fault 速查：不罗列晦涩官方文档，只讲“触发瞬间对生产业务有什么实际冲击”以及“先保业务再查根因”的实操动作。",
-    "tags": ["ACI Fault", "APIC Cluster", "F0467", "F1385", "F0321"],
+    "tags": [
+      "ACI Fault",
+      "APIC Cluster",
+      "F0467",
+      "F1385",
+      "F0321"
+    ],
     "sections": [
       {
         "heading": "高频 Fault 速查矩阵",
         "body": "• **F0467 (Deployment Failed / Invalid Path/VLAN Pool)**：最常见于误删 Domain 关联或 VLAN Pool 重叠。通常不会立刻中断已有流，但会导致新策略无法下发。优先查 `faultInst` 的 `changeSet`。\n• **F1385 (Policy CAM / TCAM Utilization Critical)**：Leaf 硬件 Contract TCAM 逼近 90%+，新增 Contract 将直接静默丢包！应急方案是开启 Contract Compression、清理未使用的 vzAny 全通叠加规则。\n• **F0321 / F1262 (APIC Cluster Divergence / Data Layer Partially Diverged)**：APIC 节点间分片未收敛，**切记严禁同时重启两台 APIC！** 先用 `acidiag avread` 和 `acidiag rvread` 确认哪台节点处于 Minority/Diverged，再单节点修复。\n• **F1543 (MCP Loop Detected)**：二层环路触发 MCP 阻塞端口，切忌盲目关闭 MCP，先查下游接入交换机 STP 与 VLAN 放行边界。",
-        "code": "# APIC 集群健康与关键 Critical Fault 一键巡检\nacidiag avread\nmoquery -c faultInst -f 'fault.Inst.severity==\"critical\"' | grep -E \"code|dn|descr|occur\"" ,
+        "code": "# APIC 集群健康与关键 Critical Fault 一键巡检\nacidiag avread\nmoquery -c faultInst -f 'fault.Inst.severity==\"critical\"' | grep -E \"code|dn|descr|occur\"",
         "codeLang": "bash"
       }
     ]
@@ -138,7 +215,12 @@
     "title": "40+ 传统数据中心老兵转型 AI DC 的 90 天实战路线图（自用复盘）",
     "subtitle": "拒绝焦虑与碎片化追热点：用“底层协议 + 拓扑算力 + 可观测性 + 本地 AI 动手”四维切入",
     "tldr": "干了 20 年 IT Support 与 10 年 Cisco DC，转型 AI DC 最大的误区是从零去卷算法数学。我们的不可替代性在 Infrastructure 层：用 30 天打透 RoCEv2/UEC 与无损队列，30 天吃透 Rail-Optimized 胖树与 800G 光模块架构，30 天把 Telemetry 可观测性与本地 LLM 运维工具链真正跑起来。",
-    "tags": ["职业转型", "AI DC 路线图", "CCIE 进阶", "个人技术品牌"],
+    "tags": [
+      "职业转型",
+      "AI DC 路线图",
+      "CCIE 进阶",
+      "个人技术品牌"
+    ],
     "sections": [
       {
         "heading": "第一阶段（Day 1-30）：把传统 QoS 功底升级为无损以太网与 UEC 认知",

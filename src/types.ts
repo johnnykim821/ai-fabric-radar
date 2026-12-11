@@ -33,6 +33,7 @@ export interface DailyIntelDataset {
 }
 
 export type NoteCategory =
+  | 'AI 实战项目 (Obsidian)'
   | 'ACI / Nexus 排障实战'
   | '传统 DC → AI DC 演进'
   | 'AI 网络可观测性 (HPE 视角)'
@@ -52,7 +53,7 @@ export interface TacNote {
   category: NoteCategory;
   sourceBadge: string;
   readMinutes: number;
-  difficulty: '进阶' | '专家' | '架构';
+  difficulty: '进阶' | '专家' | '架构' | '实战';
   title: string;
   subtitle: string;
   tldr: string;
