@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-16 03:30 MYT",
-  "pipeline": "GitHub Actions Cloud Auto-Sync",
-  "model": "Cloud RSS Parser (Ollama Fallback)",
+  "updatedAt": "2026-12-16 07:30 MYT",
+  "pipeline": "Local Ollama (qwen3.5:9b · M4 Pro 24GB)",
+  "model": "qwen3.5:9b",
   "totalSources": 5,
   "items": [
     {
@@ -9,22 +9,23 @@
       "date": "2026-12-16",
       "source": "NVIDIA Networking",
       "category": "AI 安全与可观测性",
-      "priority": "P1",
+      "priority": "P0",
       "readMinutes": 3,
-      "titleZh": "[NVIDIA Networking] NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
+      "titleZh": "NVIDIA Gilad Shainer：网络将服务器机架连接为“一台计算机”，构建超级智能工厂核心",
       "titleEn": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
-      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）When Gilad Shainer, senior vice president of networking at NVIDIA, looks at all the components of a super intelligence (SI) factory — from servers, CPUs, GPUs and LPUs to DPUs, NICs and switches — he sees one thing. “I s",
-      "summaryEn": "When Gilad Shainer, senior vice president of networking at NVIDIA, looks at all the components of a super intelligence (SI) factory — from servers, CPUs, GPUs and LPUs to DPUs, NICs and switches — he sees one thing. “I see a single unit of computing,” he said Thursday in a spotli",
-      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
+      "summaryZh": "NVIDIA SVP Gilad Shainer 在 GTC Washington 指出，超级智能工厂不仅是 GPU 集群，而是由服务器、CPU、GPU、LPU、DPU、NIC 及交换机组成的单一计算单元。网络不再是独立组件，而是将成排机架融合为统一逻辑实体的关键纽带，支撑 SI 架构的无缝协同与数据流动。",
+      "summaryEn": "NVIDIA SVP Gilad Shainer states at GTC Washington that the Super Intelligence factory is a single computing unit integrating servers, CPUs, GPUs, LPUs, DPUs, NICs, and switches. The network acts as the critical bond merging racks into one logical entity, enabling seamless synergy and data flow essential for SI architecture.",
+      "architectTake": "从 TAC 老兵视角看，传统 DC 中网络是‘管道’，AI Fabric 下则是‘神经系统’。Shainer 的观点印证了 ACI 向 AI 演进的核心：必须打破物理边界，通过 Spectrum-X 等架构实现无损控制平面。若监控排障仍停留在单设备粒度，将无法应对跨机架的 SI 故障域，需立即升级可观测性策略以匹配统一计算单元的新范式。",
       "keyTakeaways": [
-        "信源：NVIDIA Networking，归属板块：AI 安全与可观测性",
-        "点击右下角信源入口可查看完整英文原文与技术白皮书",
-        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
+        "网络即计算：交换机与 DPU/NIC 共同构成单一逻辑计算单元，而非独立管道。",
+        "架构融合：传统 DC 的层级管理失效，需转向基于 AI Fabric 的统一控制平面。",
+        "运维转型：故障域从单设备扩展至跨机架集群，必须升级可观测性工具链。"
       ],
       "tags": [
-        "NVIDIA",
-        "AI DC",
-        "Daily Feed"
+        "AI Fabric",
+        "Spectrum-X",
+        "Unified Compute",
+        "GTC2024"
       ],
       "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/"
     },
@@ -33,22 +34,23 @@
       "date": "2026-12-16",
       "source": "Cisco Blog",
       "category": "Spectrum-X vs Nexus",
-      "priority": "P1",
+      "priority": "P0",
       "readMinutes": 3,
-      "titleZh": "[Cisco Blog] Why AI inference is becoming a networking issue",
+      "titleZh": "AI 推理即网络瓶颈：Cisco 白皮书揭示提示词分布式流量架构与延迟新挑战",
       "titleEn": "Why AI inference is becoming a networking issue",
-      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）An AI prompt is a distributed flow across networks, GPUs, and AI fabrics. A new white paper from Cisco, \"A Day in the Life of a Prompt,\" breaks down AI inference architecture and explains why network latency is the next",
-      "summaryEn": "An AI prompt is a distributed flow across networks, GPUs, and AI fabrics. A new white paper from Cisco, \"A Day in the Life of a Prompt,\" breaks down AI inference architecture and explains why network latency is the next frontier.",
-      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
+      "summaryZh": "Cisco 最新白皮书《A Day in the Life of a Prompt》剖析 AI 推理架构，指出提示词本质是跨网络、GPU 及 AI Fabric 的分布式流量。随着模型规模扩大，网络延迟成为制约推理性能的新前沿。文章深入探讨了从传统 DC 向 AI Fabric 演进中，如何优化 RoCEv2、PFC 等机制以应对高吞吐低时延需求，强调网络不再是边缘问题，而是核心算力瓶颈。",
+      "summaryEn": "Cisco's new white paper, 'A Day in the Life of a Prompt,' analyzes AI inference architecture, revealing that prompts are distributed flows across networks and GPUs. As models scale, network latency emerges as the next frontier. The document explores optimizing RoCEv2 and PFC mechanisms during the transition from traditional DC to AI Fabric, emphasizing that the network is no longer an edge issue but a core compute bottleneck.",
+      "architectTake": "干了十年 TAC，见过太多因网络抖动导致的推理超时。以前我们调优 ACI 关注多租户隔离和 L3 路由，现在在 AI Fabric 时代，必须把 RoCEv2 的 ECN/UEC 机制吃透。别指望通用交换机跑通大模型推理，Cisco Silicon One 和 Nexus 9000 系列需配合 Spectrum-Ready 架构，否则 PFC 风暴一来，整个集群就卡死。网络延迟每增加 1ms，Token 生成速度直接掉档，这不是升级光模块能解决的，是架构重构的问题。",
       "keyTakeaways": [
-        "信源：Cisco Blog，归属板块：Spectrum-X vs Nexus",
-        "点击右下角信源入口可查看完整英文原文与技术白皮书",
-        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
+        "提示词处理本质为跨 GPU 与网络的分布式流量，网络延迟已成核心瓶颈",
+        "传统 DC 架构需向 AI Fabric 演进，重点优化 RoCEv2、PFC 及 ECN/UEC 机制",
+        "通用交换机无法满足大模型推理需求，需部署 Spectrum-Ready 架构的专用硬件"
       ],
       "tags": [
-        "Cisco",
-        "AI DC",
-        "Daily Feed"
+        "AI Inference",
+        "Cisco ACI",
+        "RoCEv2",
+        "Network Latency"
       ],
       "url": "https://blogs.cisco.com/sp/why-ai-inference-is-becoming-a-networking-issue/"
     },
@@ -56,23 +58,24 @@
       "id": "intel-20261216-03",
       "date": "2026-12-16",
       "source": "NVIDIA Networking",
-      "category": "Spectrum-X vs Nexus",
-      "priority": "P1",
+      "category": "AI 安全与可观测性",
+      "priority": "P0",
       "readMinutes": 3,
-      "titleZh": "[NVIDIA Networking] Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
-      "titleEn": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
-      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）The grid is built for rush hour. Traditional data centers work like a light switch, said Warren Barkley, vice president of super intelligence (SI) factories at NVIDIA: on or off. The next generation can work more like a",
-      "summaryEn": "The grid is built for rush hour. Traditional data centers work like a light switch, said Warren Barkley, vice president of super intelligence (SI) factories at NVIDIA: on or off. The next generation can work more like a dimmer, easing demand when the grid is under strain and incr",
-      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
+      "titleZh": "从开关到调光器：NVIDIA 高管论数据中心如何协同电网应对算力波动",
+      "titleEn": "Light Switch to Dimmer: NVIDIA's Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+      "summaryZh": "传统数据中心如“开关”般全有或全无，难以适应电网压力。下一代架构需像“调光器”般动态调节算力：电网紧张时降低负载，电力充裕时提升计算活动。此范式转变要求底层基础设施具备弹性调度能力，以平衡能源效率与 AI 训练需求，避免传统刚性供电模式导致的资源浪费或中断风险。",
+      "summaryEn": "Traditional data centers operate like light switches (on/off), struggling with grid constraints. Next-gen architectures must function as dimmers, dynamically scaling compute: reducing load during grid strain and increasing activity when power is abundant. This paradigm shift demands elastic infrastructure to balance energy efficiency with AI training needs, avoiding waste or interruptions inherent in rigid power models.",
+      "architectTake": "作为在 ACI 与 Nexus 领域摸爬滚打十年的 TAC 老兵，深知传统 DC 的‘刚性’痛点。AI 时代，若仍用开关思维建厂，必被电网限电所困。此处的‘调光器’不仅是软件策略，更需硬件（如 Spectrum-X）与协议（RoCEv2/PFC）的深度协同，实现算力随电价/负载实时呼吸。架构师必须重新定义‘可用性’：不再是 100% 满载，而是电网友好型的高能效运行。",
       "keyTakeaways": [
-        "信源：NVIDIA Networking，归属板块：Spectrum-X vs Nexus",
-        "点击右下角信源入口可查看完整英文原文与技术白皮书",
-        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
+        "从静态供电转向动态弹性调度，实现算力与电网的实时匹配。",
+        "传统‘全有或全无’模式在 AI 大模型训练下将导致严重的能源浪费。",
+        "下一代数据中心需具备感知电网状态并自动调节计算负载的能力。"
       ],
       "tags": [
-        "NVIDIA",
-        "AI DC",
-        "Daily Feed"
+        "AI Fabric",
+        "Grid Integration",
+        "Energy Efficiency",
+        "Dynamic Scaling"
       ],
       "url": "https://blogs.nvidia.com/blog/grid-data-centers/"
     },
@@ -80,23 +83,24 @@
       "id": "intel-20261216-04",
       "date": "2026-12-16",
       "source": "NVIDIA Networking",
-      "category": "RoCEv2 & 无损网络",
+      "category": "AI 安全与可观测性",
       "priority": "P1",
       "readMinutes": 3,
-      "titleZh": "[NVIDIA Networking] NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline",
+      "titleZh": "NVIDIA Sam Stanwyck：超算、仿真与纠错突破加速量子计算进程",
       "titleEn": "NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline",
-      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）Accelerated computing is helping close the gap between today’s quantum processors and machines that can solve some of science’s hardest problems. At NVIDIA GTC Washington, D.C. on Wednesday, Sam Stanwyck, director of qua",
-      "summaryEn": "Accelerated computing is helping close the gap between today’s quantum processors and machines that can solve some of science’s hardest problems. At NVIDIA GTC Washington, D.C. on Wednesday, Sam Stanwyck, director of quantum product at NVIDIA, outlined progress on two fronts: bui",
-      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
+      "summaryZh": "在 GTC Washington D.C.，NVIDIA 量子产品总监 Sam Stanwyck 指出，加速计算正缩小当前量子处理器与解决科学难题机器间的差距。进展聚焦两方面：更快构建优质量子硬件，以及降低化学等领域应用的资源需求。通过超级智能、仿真及纠错技术突破，显著提速量子计算成熟度。",
+      "summaryEn": "At GTC Washington D.C., NVIDIA's Sam Stanwyck highlighted how accelerated computing narrows the gap between current quantum processors and problem-solving machines. Progress focuses on faster hardware development and reduced resource needs for chemistry applications. Breakthroughs in super intelligence, simulation, and error-correction are significantly accelerating quantum maturity.",
+      "architectTake": "作为 TAC 老兵，我深知从传统 DC 向 AI Fabric 演进时，底层算力与上层算法的协同至关重要。此次突破虽在量子领域，但其背后的加速计算架构理念（如高效纠错、仿真优化）对我们在 ACI/Nexus 环境中处理高并发 AI 训练数据同样有借鉴意义。未来监控排障需更关注异构算力间的资源调度效率，而非仅盯着单一链路指标。",
       "keyTakeaways": [
-        "信源：NVIDIA Networking，归属板块：RoCEv2 & 无损网络",
-        "点击右下角信源入口可查看完整英文原文与技术白皮书",
-        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
+        "加速计算技术显著缩小了现有量子处理器与解决复杂科学问题机器之间的性能差距。",
+        "NVIDIA 在构建高性能量子硬件及降低化学应用资源需求方面取得双重进展。",
+        "超级智能、仿真模拟与纠错技术的突破共同推动了量子计算时间表的提前到来。"
       ],
       "tags": [
-        "NVIDIA",
-        "AI DC",
-        "Daily Feed"
+        "Quantum Computing",
+        "Accelerated Computing",
+        "NVIDIA GTC",
+        "AI Infrastructure"
       ],
       "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/"
     },
@@ -104,23 +108,24 @@
       "id": "intel-20261216-05",
       "date": "2026-12-16",
       "source": "Arista",
-      "category": "Spectrum-X vs Nexus",
+      "category": "UEC & 协议演进",
       "priority": "P1",
       "readMinutes": 3,
-      "titleZh": "[Arista] Next-Gen Scale-Up Networking for AI Fabrics",
+      "titleZh": "Arista 推动 AI 网络演进：从单机 PCIe 转向机架级超算实例的紧密耦合架构",
       "titleEn": "Next-Gen Scale-Up Networking for AI Fabrics",
-      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）AI infrastructure is exploding beyond single-server boundaries. As models grow and workloads demand tightly synchronized communication across larger accelerator pools, local PCIe, CXL, and proprietary interconnects are n",
-      "summaryEn": "AI infrastructure is exploding beyond single-server boundaries. As models grow and workloads demand tightly synchronized communication across larger accelerator pools, local PCIe, CXL, and proprietary interconnects are no longer sufficient as the primary scale-up mechanism. They",
-      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
+      "summaryZh": "AI 基础设施已突破单机界限，大模型需跨加速器池紧密同步。本地 PCIe/CXL 及私有互联虽在服务器内重要，但易形成受限于代际与厂商的计算孤岛。运营商正转向机架级 Scale-Up 域，通过高带宽低延迟链路互联数十至数百个 XPU，打造单一紧耦合超算实例。",
+      "summaryEn": "AI infrastructure expands beyond single servers, requiring tight synchronization across large accelerator pools. Local PCIe and proprietary interconnects create compute islands constrained by generation and vendor. Operators are shifting to rack-scale scale-up domains, linking dozens to hundreds of XPUs via high-bandwidth, low-latency links to function as a single, tightly coupled supercomputing instance.",
+      "architectTake": "作为 TAC 老兵，见过太多因异构互联导致的性能瓶颈。传统 DC 的‘计算岛’思维在 AI Fabric 行不通。Arista 此举标志从‘连接服务器’转向‘连接算力池’。架构师需警惕：若底层仍依赖私有协议或 CXL 做主互联，集群线性扩展将失效。未来运维重点不再是单卡故障，而是机架级拓扑的拥塞与同步延迟，必须用统一协议（如 RoCEv2+PFC）打通异构边界，否则训练效率会被物理链路拖垮。",
       "keyTakeaways": [
-        "信源：Arista，归属板块：Spectrum-X vs Nexus",
-        "点击右下角信源入口可查看完整英文原文与技术白皮书",
-        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
+        "本地 PCIe/CXL 无法作为大规模 AI Fabric 的主扩展机制，易形成计算孤岛。",
+        "架构需向机架级 Scale-Up 域演进，实现数十至数百 XPU 的紧耦合互联。",
+        "必须用高带宽低延迟统一链路替代私有协议，以消除厂商与代际差异带来的瓶颈。"
       ],
       "tags": [
-        "Arista",
-        "AI DC",
-        "Daily Feed"
+        "AI Fabric",
+        "Scale-Up Networking",
+        "Compute Islands",
+        "Rack-Scale Architecture"
       ],
       "url": "https://blogs.arista.com/blog/next-gen-scale-up-networking-for-ai-fabrics"
     },
@@ -128,23 +133,24 @@
       "id": "intel-20261216-06",
       "date": "2026-12-16",
       "source": "Arista",
-      "category": "RoCEv2 & 无损网络",
-      "priority": "P1",
+      "category": "UEC & 协议演进",
+      "priority": "P0",
       "readMinutes": 3,
-      "titleZh": "[Arista] The Many Facets of AI Fabrics",
+      "titleZh": "AI Fabric 多面性：网络成为算力调度瓶颈，Scale-up/Out/Across 策略与无损架构决胜万亿参数模型时代",
       "titleEn": "The Many Facets of AI Fabrics",
-      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）As computational resources scale to meet the demands of large generative artificial intelligence (AI) models, networking plays a crucial role in improving the utilization of precious cycles from accelerator processing un",
-      "summaryEn": "As computational resources scale to meet the demands of large generative artificial intelligence (AI) models, networking plays a crucial role in improving the utilization of precious cycles from accelerator processing units (XPUs). The network has become the governor of AI perfor",
-      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
+      "summaryZh": "随着大生成式 AI 模型算力需求激增，网络已成为决定加速器（XPU）利用率的关键瓶颈。每个丢包或微秒级拥塞均直接导致营收损失。优化后的网络能释放分布式 XPU 系统的潜在性能。在万亿参数模型与实时推理场景下，网络效率即 AI 效率。架构需采用 Leaf-Spine 拓扑，并实施 Scale-up、Scale-out 及 Scale-across 三大策略以连接和扩展 AI 加速器集群。",
+      "summaryEn": "As compute scales for large GenAI models, networking dictates XPU utilization. Every stalled packet or microsecond of congestion translates to revenue loss. Optimized networks unlock latent performance across distributed XPU systems. In trillion-parameter model worlds, network efficiency defines AI efficiency. Implement leaf-spine topologies with Scale-up, Scale-out, and Scale-across strategies to connect and scale AI accelerators effectively.",
+      "architectTake": "干了十年 TAC，见过太多因网络微秒抖动导致的训练中断。AI Fabric 不是简单的交换机堆叠，而是对 PFC/ECN/UEC 的极致调优。别只盯着 GPU 算力，网络拓扑设计（Leaf-Spine）和拥塞控制协议才是万亿参数模型时代的‘ governors'。从传统 DC 转型 AI 智算，必须把网络视为第一类计算资源，否则再强的 XPU 也是空转。",
       "keyTakeaways": [
-        "信源：Arista，归属板块：RoCEv2 & 无损网络",
-        "点击右下角信源入口可查看完整英文原文与技术白皮书",
-        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
+        "网络延迟直接转化为算力浪费与营收损失",
+        "Leaf-Spine 拓扑是构建高可用 AI Fabric 的基础",
+        "Scale-up/Out/Across 策略是扩展 AI 加速器集群的核心"
       ],
       "tags": [
-        "Arista",
-        "AI DC",
-        "Daily Feed"
+        "AI Fabric",
+        "XPU Utilization",
+        "Network Governors",
+        "Leaf-Spine Topology"
       ],
       "url": "https://blogs.arista.com/blog/the-many-facets-of-ai-fabrics"
     },
@@ -152,23 +158,24 @@
       "id": "intel-20261216-07",
       "date": "2026-12-16",
       "source": "Cisco Blog",
-      "category": "Spectrum-X vs Nexus",
+      "category": "UEC & 协议演进",
       "priority": "P1",
       "readMinutes": 3,
-      "titleZh": "[Cisco Blog] Data center modernization: The potential $21.7M impact of Cisco UCS",
+      "titleZh": "数据中心现代化：Cisco UCS 助力释放 2170 万美元潜在价值，告别僵化遗留架构",
       "titleEn": "Data center modernization: The potential $21.7M impact of Cisco UCS",
-      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）You can’t build an AI-ready future on rigid legacy infrastructure. A commissioned Forrester TEI study reveals how Cisco UCS and Intersight helped organizations reduce data center TCO and automate operations. Calculate yo",
-      "summaryEn": "You can’t build an AI-ready future on rigid legacy infrastructure. A commissioned Forrester TEI study reveals how Cisco UCS and Intersight helped organizations reduce data center TCO and automate operations. Calculate your potential savings today.",
-      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
+      "summaryZh": "Forrester TEI 研究显示，Cisco UCS 与 Intersight 协同解决 AI 就绪难题。通过自动化运维显著降低数据中心 TCO，打破传统刚性基础设施瓶颈。该方案助力组织快速释放 IT 投资回报，为构建弹性、可扩展的混合云及 AI 负载提供坚实基础，是实现数据中心现代化转型的关键路径。",
+      "summaryEn": "A commissioned Forrester TEI study reveals Cisco UCS and Intersight solve AI-readiness challenges. By automating operations, they significantly reduce DC TCO, breaking legacy rigidity. This synergy accelerates ROI for hybrid cloud and AI workloads, providing a foundational path for modernizing data centers with elastic, scalable infrastructure.",
+      "architectTake": "作为在 ACI 与 Nexus 深耕十年的架构师，深知从传统 DC 向 AI Fabric 演进绝非简单的硬件堆叠。UCS 的引入不仅是 TCO 优化，更是管理平面的重构。Intersight 提供的遥测与自动化能力，让我们能在复杂的多租户环境中精准定位瓶颈，避免‘盲修瞎补’。对于规划 800G/1.6T 演进的客户，必须尽早评估 UEC 带来的运维复杂度变化，切勿仅看算力而忽视管理成本。",
       "keyTakeaways": [
-        "信源：Cisco Blog，归属板块：Spectrum-X vs Nexus",
-        "点击右下角信源入口可查看完整英文原文与技术白皮书",
-        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
+        "Cisco UCS + Intersight 协同显著降低 TCO 并提升自动化水平",
+        "打破传统刚性基础设施瓶颈，为 AI 负载提供弹性扩展能力",
+        "加速 IT 投资回报释放，奠定混合云与 AI 工作负载基础"
       ],
       "tags": [
-        "Cisco",
-        "AI DC",
-        "Daily Feed"
+        "Cisco UCS",
+        "Intersight",
+        "TCO Optimization",
+        "AI Infrastructure"
       ],
       "url": "https://blogs.cisco.com/datacenter/data-center-modernization-the-potential-21-7m-impact-of-cisco-ucs/"
     },
@@ -179,20 +186,21 @@
       "category": "Spectrum-X vs Nexus",
       "priority": "P1",
       "readMinutes": 3,
-      "titleZh": "[Cisco Blog] More 100G in every rack: Meet the Cisco N9348C8D-H2",
+      "titleZh": "每机柜 100G 密度跃升：Cisco N9348C8D-H2 叶交换机整合 400G 上行与 NX-OS 软件灵活性",
       "titleEn": "More 100G in every rack: Meet the Cisco N9348C8D-H2",
-      "summaryZh": "（云端自动抓取快讯 · 待本地 Ollama 精译）See how the Cisco N9348C8D-H2 combines dense 100G ports, 400G uplinks, and software choice in a compact 1RU leaf switch.",
-      "summaryEn": "See how the Cisco N9348C8D-H2 combines dense 100G ports, 400G uplinks, and software choice in a compact 1RU leaf switch.",
-      "architectTake": "该动态由 GitHub Actions 自动捕获，建议关注其中与 AI 集群网络架构、无损以太网或高密度光互连相关的落地进展。",
+      "summaryZh": "Cisco N9348C8D-H2 是一款紧凑的 1RU 叶交换机，专为高密度部署设计。其核心优势在于集成了密集的 100G 端口与 400G 上行链路，同时保留 NX-OS 软件选择权。该设备旨在平衡 AI 工作负载所需的带宽密度与传统数据中心对稳定性的需求，为混合架构提供灵活的硬件基础，支持从传统业务平滑过渡到高带宽场景。",
+      "summaryEn": "The Cisco N9348C8D-H2 is a compact 1RU leaf switch designed for high-density deployment. Its core advantage lies in integrating dense 100G ports with 400G uplinks while retaining NX-OS software choice. This device balances bandwidth density required for AI workloads with traditional data center stability needs, providing a flexible hardware foundation for hybrid architectures that support smooth transitions from legacy to high-bandwidth scenarios.",
+      "architectTake": "作为 TAC 老兵，我深知从 Nexus 9000 向 AI Fabric 演进时，硬件密度与软件兼容性是最大痛点。N9348C8D-H2 的价值不在于盲目堆砌端口，而在于它在 1RU 内实现了 100G/400G 的混合密度，且坚持 NX-OS 生态。这对运维团队至关重要：我们不需要为了 AI 流量重写所有监控脚本或更换底层 OS。在排障实战中，保留熟悉的 CLI 和 Telemetry 机制意味着故障定界时间（MTTR）不会因硬件代际差异而激增。这是务实的演进路径，而非概念炒作。",
       "keyTakeaways": [
-        "信源：Cisco Blog，归属板块：Spectrum-X vs Nexus",
-        "点击右下角信源入口可查看完整英文原文与技术白皮书",
-        "本地 MacBook 唤醒运行 Ollama 脚本后将自动替换为深度双语架构精评"
+        "1RU 紧凑设计实现每机柜 100G+ 端口密度",
+        "集成密集 100G 端口与 400G 上行链路能力",
+        "保留 NX-OS 软件选择权，降低运维迁移成本"
       ],
       "tags": [
-        "Cisco",
-        "AI DC",
-        "Daily Feed"
+        "Cisco Nexus",
+        "AI Fabric",
+        "High Density",
+        "NX-OS Compatibility"
       ],
       "url": "https://blogs.cisco.com/datacenter/more-100g-in-every-rack-meet-the-cisco-n9348c8d-h2/"
     }
