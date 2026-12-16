@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-16 07:30 MYT",
+  "updatedAt": "2026-12-17 07:30 MYT",
   "pipeline": "Local Ollama (qwen3.5:9b · M4 Pro 24GB)",
   "model": "qwen3.5:9b",
   "totalSources": 5,
   "items": [
     {
-      "id": "intel-20261216-01",
+      "id": "intel-20261217-01",
       "date": "2026-12-16",
       "source": "NVIDIA Networking",
       "category": "AI 安全与可观测性",
@@ -30,7 +30,7 @@
       "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/"
     },
     {
-      "id": "intel-20261216-02",
+      "id": "intel-20261217-02",
       "date": "2026-12-16",
       "source": "Cisco Blog",
       "category": "Spectrum-X vs Nexus",
@@ -55,7 +55,7 @@
       "url": "https://blogs.cisco.com/sp/why-ai-inference-is-becoming-a-networking-issue/"
     },
     {
-      "id": "intel-20261216-03",
+      "id": "intel-20261217-03",
       "date": "2026-12-16",
       "source": "NVIDIA Networking",
       "category": "AI 安全与可观测性",
@@ -80,7 +80,7 @@
       "url": "https://blogs.nvidia.com/blog/grid-data-centers/"
     },
     {
-      "id": "intel-20261216-04",
+      "id": "intel-20261217-04",
       "date": "2026-12-16",
       "source": "NVIDIA Networking",
       "category": "AI 安全与可观测性",
@@ -105,7 +105,7 @@
       "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/"
     },
     {
-      "id": "intel-20261216-05",
+      "id": "intel-20261217-05",
       "date": "2026-12-16",
       "source": "Arista",
       "category": "UEC & 协议演进",
@@ -130,7 +130,7 @@
       "url": "https://blogs.arista.com/blog/next-gen-scale-up-networking-for-ai-fabrics"
     },
     {
-      "id": "intel-20261216-06",
+      "id": "intel-20261217-06",
       "date": "2026-12-16",
       "source": "Arista",
       "category": "UEC & 协议演进",
@@ -155,7 +155,32 @@
       "url": "https://blogs.arista.com/blog/the-many-facets-of-ai-fabrics"
     },
     {
-      "id": "intel-20261216-07",
+      "id": "intel-20261217-07",
+      "date": "2026-12-17",
+      "source": "Cisco Blog",
+      "category": "AI 安全与可观测性",
+      "priority": "P1",
+      "readMinutes": 3,
+      "titleZh": "存储网络量子安全基石：Cisco MDS 平台与 64G 交换机支持 CNSA 2.0 合规性",
+      "titleEn": "A Quantum-Safe Foundation for Storage Networking: Cisco MDS Modular Platforms and 64G Fabric Switches",
+      "summaryZh": "Cisco MDS 模块化平台及 64G  Fabric 交换机现已集成后量子密码（PQC）能力，全面覆盖启动完整性、镜像签名、管理协议及 Fibre Channel 安全。此举旨在确保存储网络在 CNSA 2.0 标准下的长期合规性，为 AI 时代的数据中心基础设施提供抗量子攻击的底层信任锚点，保障核心数据资产在迁移至高算力集群时的安全性。",
+      "summaryEn": "Cisco MDS modular platforms and 64G Fabric switches now integrate Post-Quantum Cryptography (PQC) capabilities covering boot integrity, image signing, management protocols, and Fibre Channel security. Designed to ensure long-term compliance with CNSA 2.0 standards, this initiative provides a quantum-resistant trust anchor for storage networks, safeguarding core data assets as infrastructure migrates to high-performance AI clusters.",
+      "architectTake": "在 TAC 摸爬滚打十年，见过太多因密钥轮换滞后导致的灾难。存储网络常被视为‘哑管道’，实则是最早面临量子威胁的环节。Cisco MDS 此次补齐 PQC 拼图，不仅是合规动作，更是为未来 AI 集群构建‘零信任’底座的关键一步。别等黑客用 Shor 算法破解了再后悔，现在就要把 FC 链路的签名和认证机制升级到位，这是架构师必须守住的底线。",
+      "keyTakeaways": [
+        "Cisco MDS 平台全面集成后量子密码（PQC）能力，覆盖启动完整性与镜像签名。",
+        "Fibre Channel 安全协议升级以支持 CNSA 2.0 合规性要求。",
+        "为存储网络向 AI 智算集群演进提供抗量子攻击的底层信任锚点。"
+      ],
+      "tags": [
+        "CNSA-2.0",
+        "PQC",
+        "Fibre-Channel-Security",
+        "AI-Infrastructure"
+      ],
+      "url": "https://blogs.cisco.com/datacenter/a-quantum-safe-foundation-for-storage-networking-cisco-mds-modular-platforms-and-64g-fabric-switches/"
+    },
+    {
+      "id": "intel-20261217-08",
       "date": "2026-12-16",
       "source": "Cisco Blog",
       "category": "UEC & 协议演进",
@@ -178,31 +203,6 @@
         "AI Infrastructure"
       ],
       "url": "https://blogs.cisco.com/datacenter/data-center-modernization-the-potential-21-7m-impact-of-cisco-ucs/"
-    },
-    {
-      "id": "intel-20261216-08",
-      "date": "2026-12-16",
-      "source": "Cisco Blog",
-      "category": "Spectrum-X vs Nexus",
-      "priority": "P1",
-      "readMinutes": 3,
-      "titleZh": "每机柜 100G 密度跃升：Cisco N9348C8D-H2 叶交换机整合 400G 上行与 NX-OS 软件灵活性",
-      "titleEn": "More 100G in every rack: Meet the Cisco N9348C8D-H2",
-      "summaryZh": "Cisco N9348C8D-H2 是一款紧凑的 1RU 叶交换机，专为高密度部署设计。其核心优势在于集成了密集的 100G 端口与 400G 上行链路，同时保留 NX-OS 软件选择权。该设备旨在平衡 AI 工作负载所需的带宽密度与传统数据中心对稳定性的需求，为混合架构提供灵活的硬件基础，支持从传统业务平滑过渡到高带宽场景。",
-      "summaryEn": "The Cisco N9348C8D-H2 is a compact 1RU leaf switch designed for high-density deployment. Its core advantage lies in integrating dense 100G ports with 400G uplinks while retaining NX-OS software choice. This device balances bandwidth density required for AI workloads with traditional data center stability needs, providing a flexible hardware foundation for hybrid architectures that support smooth transitions from legacy to high-bandwidth scenarios.",
-      "architectTake": "作为 TAC 老兵，我深知从 Nexus 9000 向 AI Fabric 演进时，硬件密度与软件兼容性是最大痛点。N9348C8D-H2 的价值不在于盲目堆砌端口，而在于它在 1RU 内实现了 100G/400G 的混合密度，且坚持 NX-OS 生态。这对运维团队至关重要：我们不需要为了 AI 流量重写所有监控脚本或更换底层 OS。在排障实战中，保留熟悉的 CLI 和 Telemetry 机制意味着故障定界时间（MTTR）不会因硬件代际差异而激增。这是务实的演进路径，而非概念炒作。",
-      "keyTakeaways": [
-        "1RU 紧凑设计实现每机柜 100G+ 端口密度",
-        "集成密集 100G 端口与 400G 上行链路能力",
-        "保留 NX-OS 软件选择权，降低运维迁移成本"
-      ],
-      "tags": [
-        "Cisco Nexus",
-        "AI Fabric",
-        "High Density",
-        "NX-OS Compatibility"
-      ],
-      "url": "https://blogs.cisco.com/datacenter/more-100g-in-every-rack-meet-the-cisco-n9348c8d-h2/"
     }
   ]
 }
