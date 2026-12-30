@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-30 07:30 MYT",
+  "updatedAt": "2026-12-31 07:30 MYT",
   "pipeline": "Local Ollama (qwen3.5:9b · M4 Pro 24GB)",
   "model": "qwen3.5:9b",
   "totalSources": 5,
   "items": [
     {
-      "id": "intel-20261230-01",
+      "id": "intel-20261231-01",
       "date": "2026-12-16",
       "source": "NVIDIA Networking",
       "category": "AI 安全与可观测性",
@@ -30,32 +30,7 @@
       "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/"
     },
     {
-      "id": "intel-20261230-02",
-      "date": "2026-12-16",
-      "source": "Cisco Blog",
-      "category": "Spectrum-X vs Nexus",
-      "priority": "P0",
-      "readMinutes": 3,
-      "titleZh": "AI 推理即网络瓶颈：Cisco 白皮书揭示提示词分布式流量架构与延迟新挑战",
-      "titleEn": "Why AI inference is becoming a networking issue",
-      "summaryZh": "Cisco 最新白皮书《A Day in the Life of a Prompt》剖析 AI 推理架构，指出提示词本质是跨网络、GPU 及 AI Fabric 的分布式流量。随着模型规模扩大，网络延迟成为制约推理性能的新前沿。文章深入探讨了从传统 DC 向 AI Fabric 演进中，如何优化 RoCEv2、PFC 等机制以应对高吞吐低时延需求，强调网络不再是边缘问题，而是核心算力瓶颈。",
-      "summaryEn": "Cisco's new white paper, 'A Day in the Life of a Prompt,' analyzes AI inference architecture, revealing that prompts are distributed flows across networks and GPUs. As models scale, network latency emerges as the next frontier. The document explores optimizing RoCEv2 and PFC mechanisms during the transition from traditional DC to AI Fabric, emphasizing that the network is no longer an edge issue but a core compute bottleneck.",
-      "architectTake": "干了十年 TAC，见过太多因网络抖动导致的推理超时。以前我们调优 ACI 关注多租户隔离和 L3 路由，现在在 AI Fabric 时代，必须把 RoCEv2 的 ECN/UEC 机制吃透。别指望通用交换机跑通大模型推理，Cisco Silicon One 和 Nexus 9000 系列需配合 Spectrum-Ready 架构，否则 PFC 风暴一来，整个集群就卡死。网络延迟每增加 1ms，Token 生成速度直接掉档，这不是升级光模块能解决的，是架构重构的问题。",
-      "keyTakeaways": [
-        "提示词处理本质为跨 GPU 与网络的分布式流量，网络延迟已成核心瓶颈",
-        "传统 DC 架构需向 AI Fabric 演进，重点优化 RoCEv2、PFC 及 ECN/UEC 机制",
-        "通用交换机无法满足大模型推理需求，需部署 Spectrum-Ready 架构的专用硬件"
-      ],
-      "tags": [
-        "AI Inference",
-        "Cisco ACI",
-        "RoCEv2",
-        "Network Latency"
-      ],
-      "url": "https://blogs.cisco.com/sp/why-ai-inference-is-becoming-a-networking-issue/"
-    },
-    {
-      "id": "intel-20261230-03",
+      "id": "intel-20261231-02",
       "date": "2026-12-16",
       "source": "NVIDIA Networking",
       "category": "AI 安全与可观测性",
@@ -80,7 +55,7 @@
       "url": "https://blogs.nvidia.com/blog/grid-data-centers/"
     },
     {
-      "id": "intel-20261230-04",
+      "id": "intel-20261231-03",
       "date": "2026-12-16",
       "source": "NVIDIA Networking",
       "category": "AI 安全与可观测性",
@@ -105,7 +80,7 @@
       "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/"
     },
     {
-      "id": "intel-20261230-05",
+      "id": "intel-20261231-04",
       "date": "2026-12-16",
       "source": "Arista",
       "category": "UEC & 协议演进",
@@ -130,7 +105,7 @@
       "url": "https://blogs.arista.com/blog/next-gen-scale-up-networking-for-ai-fabrics"
     },
     {
-      "id": "intel-20261230-06",
+      "id": "intel-20261231-05",
       "date": "2026-12-16",
       "source": "Arista",
       "category": "UEC & 协议演进",
@@ -155,7 +130,7 @@
       "url": "https://blogs.arista.com/blog/the-many-facets-of-ai-fabrics"
     },
     {
-      "id": "intel-20261230-07",
+      "id": "intel-20261231-06",
       "date": "2026-12-17",
       "source": "Cisco Blog",
       "category": "AI 安全与可观测性",
@@ -180,7 +155,7 @@
       "url": "https://blogs.cisco.com/datacenter/a-quantum-safe-foundation-for-storage-networking-cisco-mds-modular-platforms-and-64g-fabric-switches/"
     },
     {
-      "id": "intel-20261230-08",
+      "id": "intel-20261231-07",
       "date": "2026-12-16",
       "source": "Cisco Blog",
       "category": "UEC & 协议演进",
@@ -203,6 +178,31 @@
         "AI Infrastructure"
       ],
       "url": "https://blogs.cisco.com/datacenter/data-center-modernization-the-potential-21-7m-impact-of-cisco-ucs/"
+    },
+    {
+      "id": "intel-20261231-08",
+      "date": "2026-12-31",
+      "source": "ServeTheHome",
+      "category": "AI 安全与可观测性",
+      "priority": "P1",
+      "readMinutes": 3,
+      "titleZh": "Dynatron J25 4U 液冷散热器实测：单台可带走 AMD SP7 Venice 处理器高达 600W 热功耗",
+      "titleEn": "Dynatron J25 4U AMD SP7 Cooler Quick Look",
+      "summaryZh": "ServeTheHome 最新评测 Dynatron J25 4U 塔式液冷散热器，专为 AMD Socket SP7 架构设计。该设备采用高密度热管阵列，单台最大散热能力达 600W，足以应对 AMD Venice 等旗舰 AI 芯片的极端热密度挑战。其 4U 紧凑设计完美适配标准机柜空间，解决了高功率 GPU/CPU 集群中液冷流道与风冷混合部署的散热瓶颈问题，是构建高密度智算中心的关键基础设施组件。",
+      "summaryEn": "ServeTheHome reviews the Dynatron J25 4U tower liquid cooler for AMD Socket SP7 processors. Featuring a high-density heat pipe array, this unit dissipates up to 600W, handling extreme thermal density from flagship chips like AMD Venice. Its compact 4U form factor fits standard racks, addressing bottlenecks in hybrid air-liquid deployments within high-power GPU/CPU clusters. This infrastructure component is critical for building dense AI computing centers.",
+      "architectTake": "作为在 ACI 与 Nexus 领域摸爬滚打十年的老兵，深知从传统 DC 向 AI Fabric 转型时，散热是比协议更底层的瓶颈。AMD Venice 这种 600W+ 的芯片若用风冷必死无疑，液冷是刚需。J25 的 4U 高度设计非常务实，避免了为了散热牺牲机柜空间。在构建万卡集群时，不仅要关注 RoCEv2 无损网络，更要确保热设计功耗（TDP）与液冷系统匹配，否则再好的 Silicon One 或 Spectrum-X 也跑不满算力。",
+      "keyTakeaways": [
+        "单台散热器支持高达 600W 的热移除能力，满足 AMD Venice 等旗舰芯片需求",
+        "4U 紧凑设计兼容标准机柜，优化高密度智算中心的空间利用率",
+        "专为 Socket SP7 架构优化，解决高功率 AI 集群的液冷流道部署难题"
+      ],
+      "tags": [
+        "AMD Venice",
+        "Liquid Cooling",
+        "AI Infrastructure",
+        "Thermal Management"
+      ],
+      "url": "https://www.servethehome.com/dynatron-j25-4u-amd-sp7-cooler-quick-look/"
     }
   ]
 }
